@@ -1,7 +1,7 @@
 import { PRODUCT_URLS } from "@/content/public-seo";
 import { en } from "@/content/messages.en";
 import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { PublicLink } from "@/content/i18n";
 import {
   ArrowRight,
@@ -23,11 +23,12 @@ import PageLayout from "../components/PageLayout";
 import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
 import { Card, CardContent } from "../components/ui/card";
-import { Dialog, DialogContent } from "../components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../components/ui/dialog";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 import { Textarea } from "../components/ui/textarea";
 import { trpc } from "../lib/trpc";
+import { AquaScreen, aquaScreens } from "../components/enterprise/AquaScreen";
 import ResponsiveShowcaseImage from "../components/ResponsiveShowcaseImage";
 
 const plansSource = [
@@ -165,6 +166,8 @@ const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
+type AquaCapture = (typeof aquaScreens)[keyof typeof aquaScreens];
+
 const HopstecAquaPage = () => {
   const { t } = usePublicLocale();
   const plans = useLocalizedCopy(plansSource);
@@ -173,7 +176,8 @@ const HopstecAquaPage = () => {
   const includedFeatures = useLocalizedCopy(includedFeaturesSource);
   const appStoreBadges = useLocalizedCopy(appStoreBadgesSource);
   const [selectedPlan, setSelectedPlan] = useState<(typeof plans)[number]["id"]>("connected");
-  const [previewImage, setPreviewImage] = useState<{ src: string; alt: string } | null>(null);
+  const [previewImage, setPreviewImage] = useState<AquaCapture | null>(null);
+  const previewTrigger = useRef<HTMLButtonElement | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -185,6 +189,11 @@ const HopstecAquaPage = () => {
   });
 
   const activePlan = plans.find((plan) => plan.id === selectedPlan) ?? plans[1];
+
+  function openPreview(screen: AquaCapture, trigger: HTMLButtonElement) {
+    previewTrigger.current = trigger;
+    setPreviewImage(screen);
+  }
 
   const contactMutation = trpc.contact.submit.useMutation({
     onSuccess: () => {
@@ -339,77 +348,43 @@ const HopstecAquaPage = () => {
                   <CardContent className="p-3">
                     <button
                       type="button"
-                      onClick={() =>
-                        setPreviewImage({
-                          src: "/showcase/AquaDevices.png",
-                          alt: en.hopstecAquaDeviceDashboardPreview,
-                        })
-                      }
-                      className="group relative block w-full"
+                      className="group aqua-preview"
+                      aria-haspopup="dialog"
+                      onClick={event => openPreview(aquaScreens.dashboard, event.currentTarget)}
                     >
-                      <ResponsiveShowcaseImage
-                        src="/showcase/AquaDevices.png"
-                        alt={t("hopstecAquaDeviceDashboardPreview")}
-                        className="h-full w-full rounded-xl object-cover"
-                        sizes="(max-width: 640px) 92vw, (max-width: 1200px) 40vw, 560px"
-                        fetchPriority="high"
-                      />
-                      <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition group-hover:bg-black/75">{t("tapToExpand")}</span>
+                      <AquaScreen screen={aquaScreens.dashboard} sizes="204px" eager />
+                      <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition group-hover:bg-black/75">
+                        {t("tapToExpand")}
+                      </span>
                     </button>
                   </CardContent>
                 </Card>
               </motion.div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.34, duration: 0.65 }}>
-                  <Card className="overflow-hidden border-slate-700 bg-slate-950/70">
-                    <CardContent className="p-3">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setPreviewImage({
-                            src: "/showcase/AquaDashboard.png",
-                            alt: en.hopstecAquaDashboard,
-                          })
-                        }
-                        className="group relative block w-full"
-                      >
-                        <ResponsiveShowcaseImage
-                          src="/showcase/AquaDashboard.png"
-                          alt={t("hopstecAquaDashboard")}
-                          className="h-full w-full rounded-xl object-cover"
-                          sizes="(max-width: 640px) 92vw, (max-width: 1200px) 20vw, 280px"
-                          loading="lazy"
-                        />
-                        <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition group-hover:bg-black/75">{t("expand")}</span>
-                      </button>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-                <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.42, duration: 0.65 }}>
-                  <Card className="overflow-hidden border-slate-700 bg-slate-950/70">
-                    <CardContent className="p-3">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setPreviewImage({
-                            src: "/showcase/AquaMenu.png",
-                            alt: en.hopstecAquaMobileMenu,
-                          })
-                        }
-                        className="group relative block w-full"
-                      >
-                        <ResponsiveShowcaseImage
-                          src="/showcase/AquaMenu.png"
-                          alt={t("hopstecAquaMobileMenu")}
-                          className="h-full w-full rounded-xl object-cover"
-                          sizes="(max-width: 640px) 92vw, (max-width: 1200px) 20vw, 280px"
-                          loading="lazy"
-                        />
-                        <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition group-hover:bg-black/75">{t("expand")}</span>
-                      </button>
-                    </CardContent>
-                  </Card>
-                </motion.div>
+                {[aquaScreens.alerts, aquaScreens.menu].map((screen, index) => (
+                  <motion.div
+                    key={screen.src}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.34 + index * 0.08, duration: 0.65 }}
+                  >
+                    <Card className="overflow-hidden border-slate-700 bg-slate-950/70">
+                      <CardContent className="p-3">
+                        <button
+                          type="button"
+                          className="group aqua-preview aqua-preview--thumb"
+                          aria-haspopup="dialog"
+                          onClick={event => openPreview(screen, event.currentTarget)}
+                        >
+                          <AquaScreen screen={screen} sizes="118px" />
+                          <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition group-hover:bg-black/75">
+                            {t("expand")}
+                          </span>
+                        </button>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
               </div>
             </motion.div>
           </div>
@@ -417,20 +392,27 @@ const HopstecAquaPage = () => {
       </section>
 
       <Dialog open={Boolean(previewImage)} onOpenChange={(open) => !open && setPreviewImage(null)}>
-        <DialogContent className="max-w-[96vw] border-slate-800 bg-slate-950 p-3 sm:p-5 text-white">
+        <DialogContent
+          className="max-w-[96vw] border-slate-800 bg-slate-950 p-3 sm:p-5 text-white"
+          onCloseAutoFocus={event => {
+            event.preventDefault();
+            previewTrigger.current?.focus();
+          }}
+        >
           <div className="flex items-center justify-between gap-3 px-1 pb-2">
             <div>
-              <p className="text-sm font-semibold text-white">{t("hopstecAquaPreview")}</p>
-              <p className="text-xs text-slate-400">{t("expandedMobileFriendlyView")}</p>
+              <DialogTitle className="text-sm font-semibold text-white">{t("hopstecAquaPreview")}</DialogTitle>
+              <DialogDescription className="text-xs text-slate-400">{t("expandedMobileFriendlyView")}</DialogDescription>
             </div>
             <Expand className="h-4 w-4 text-slate-400" />
           </div>
-          <div className="flex min-h-[72vh] items-center justify-center overflow-hidden rounded-xl bg-black">
+          <div className="flex items-center justify-center overflow-hidden rounded-xl bg-slate-900 p-3">
             {previewImage ? (
               <ResponsiveShowcaseImage
                 src={previewImage.src}
-                alt={previewImage.alt}
-                className="max-h-[80vh] w-full object-contain"
+                alt={t(previewImage.alt)}
+                className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
+                sizes="(max-width: 640px) 85vw, 36vw"
               />
             ) : null}
           </div>

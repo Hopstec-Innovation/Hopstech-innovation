@@ -52,7 +52,7 @@ const HeroSection = () => {
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
             <Button asChild
                 size="lg"
-                className="bg-[var(--hopstec-teal)] text-slate-950 hover:bg-[var(--hopstec-teal)]/90"
+              className="self-center bg-[var(--hopstec-teal)] text-slate-950 hover:bg-[var(--hopstec-teal)]/90"
               ><PublicLink href="/#case-studies" onClick={handleSeeWork}>
                 {enterpriseHero.ctaSeeWork}
                 <ArrowRight className="ml-2 h-5 w-5" />
@@ -60,7 +60,7 @@ const HeroSection = () => {
             <Button asChild
                 size="lg"
                 variant="outline"
-                className="border-[var(--hopstec-teal)] text-[var(--hopstec-teal)] hover:bg-[var(--hopstec-teal)]/10"
+                className="self-center border-[var(--hopstec-teal)] text-[var(--hopstec-teal)] hover:bg-[var(--hopstec-teal)]/10"
               ><PublicLink href="/contact">
                 {enterpriseHero.ctaGetInTouch}
               </PublicLink></Button>

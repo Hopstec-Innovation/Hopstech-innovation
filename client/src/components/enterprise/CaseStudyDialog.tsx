@@ -4,6 +4,7 @@ import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
 import { en } from "@/content/messages.en";
 import type { EnterpriseCaseStudy } from "@/content/enterprise";
 import { getShowcaseDimensions } from "@/lib/showcase-images";
+import { AquaScreen, aquaScreens } from "./AquaScreen";
 
 type ProjectGalleryImage = { src: string; alt: string; label: string };
 
@@ -93,6 +94,7 @@ type Props = {
 export default function CaseStudyDialog({ study, number, discipline, disciplineName, primaryVisitLabel }: Props) {
   const { t, format } = usePublicLocale();
   const screens = useLocalizedCopy(projectGalleries[study.id]);
+  const isAqua = study.id === "hopstec-aqua";
   return (
     <DialogContent className="work-case-dialog sm:max-w-3xl">
               <div className="work-dialog-intro">
@@ -115,7 +117,7 @@ export default function CaseStudyDialog({ study, number, discipline, disciplineN
                   <p>{study.deployment}</p>
                 </div>
               </div>
-              {screens && (
+              {(screens || isAqua) && (
                 <div
                   className="work-dialog-gallery"
                   aria-label={format("nameProductScreens", { name: disciplineName })}
@@ -124,6 +126,12 @@ export default function CaseStudyDialog({ study, number, discipline, disciplineN
                     <figure key={image.src}>
                       <img src={image.src} alt={image.alt} loading="lazy" {...getShowcaseDimensions(image.src)} />
                       <figcaption>{image.label}</figcaption>
+                    </figure>
+                  ))}
+                  {isAqua && Object.values(aquaScreens).map(screen => (
+                    <figure key={screen.src}>
+                      <AquaScreen screen={screen} sizes="154px" />
+                      <figcaption>{t(screen.label)}</figcaption>
                     </figure>
                   ))}
                 </div>

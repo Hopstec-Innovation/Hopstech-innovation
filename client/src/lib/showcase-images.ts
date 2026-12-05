@@ -5,6 +5,7 @@ const dimensions: Record<string, readonly [number, number]> = {
   "AquaDashboard.png": [1000, 2165],
   "AquaDevices.png": [1000, 2165],
   "AquaMenu.png": [1000, 2174],
+  "Aquaalert.png": [1000, 2174],
   "Talaria1.png": [3322, 1738],
   "real/20hecto-metabolic-score.jpeg": [1041, 2048],
   "real/20hecto-sign-in.jpeg": [1046, 2048],

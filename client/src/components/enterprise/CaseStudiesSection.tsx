@@ -1,4 +1,5 @@
 import { en } from "@/content/messages.en";
+import { AquaScreen, aquaScreens } from "./AquaScreen";
 import { PublicLink, useLocalizedCopy, usePublicLocale } from "@/content/i18n";
 import { lazy, Suspense, useState } from "react";
 import {
@@ -203,7 +204,7 @@ function ProjectVisual({ study }: { study: EnterpriseCaseStudy }) {
   if (study.id === "prestige") return <PrestigeVisual />;
   if (study.id === "hopstec-aqua")
     return (
-      <div className="work-aqua-art">
+      <div className="work-aqua-art" role="img" aria-label={study.imageAlt}>
         <div className="work-art-topline">
           <span>
             <Droplets size={17} />{t("hopstecAqua")}</span>
@@ -215,13 +216,11 @@ function ProjectVisual({ study }: { study: EnterpriseCaseStudy }) {
           <strong>{t("physical")}<br />{t("digital")}<br />{t("connected")}</strong>
           <span>{t("esp32MqttCloud")}</span>
         </div>
+        <div className="work-aqua-phone work-aqua-phone--rear">
+          <AquaScreen screen={aquaScreens.alerts} sizes="160px" decorative />
+        </div>
         <div className="work-aqua-phone">
-          <ResponsiveShowcaseImage
-            src={study.image}
-            alt={study.imageAlt}
-            sizes="230px"
-            loading="lazy"
-          />
+          <AquaScreen screen={aquaScreens.dashboard} sizes="207px" decorative />
         </div>
         <span className="work-art-footnote">{t("connectedDeviceLiveDashboard")}</span>
       </div>

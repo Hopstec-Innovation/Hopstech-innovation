@@ -564,6 +564,9 @@ export const en = {
   pipelineIntegrationTests: "Integration Tests",
   pipelineProduction: "Deploy Production",
   proficiency: "{value}% proficiency",
+  aquaLiveWaterControls: "Live water controls",
+  aquaWaterAlerts: "Water alerts",
+  aquaAlertsScreen: "Hopstec Aqua app alerts screen",
 } as const;
 
 export type MessageKey = keyof typeof en;

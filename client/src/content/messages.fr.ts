@@ -566,4 +566,7 @@ export const fr: Record<MessageKey, string> = {
   pipelineIntegrationTests: "Tests d’intégration",
   pipelineProduction: "Mise en production",
   proficiency: "{value} % de maîtrise",
+  aquaLiveWaterControls: "Contrôle de l’eau en direct",
+  aquaWaterAlerts: "Alertes liées à l’eau",
+  aquaAlertsScreen: "Écran des alertes de l’application Hopstec Aqua",
 };
