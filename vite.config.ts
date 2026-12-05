@@ -10,7 +10,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 const plugins = [
   react(),
   tailwindcss(),
-  vitePluginManusRuntime(),
+  { ...vitePluginManusRuntime(), apply: "serve" as const },
   VitePWA({
     registerType: 'autoUpdate',
     includeAssets: [
@@ -90,7 +90,11 @@ const plugins = [
       ]
     },
     workbox: {
+      navigateFallbackDenylist: [
+        /^\/(?:contact|careers|aquapulse|hopstec-aqua|privacy|terms|fr(?:\/.*)?)(?:\?|$)/,
+      ],
       globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2}'],
+      globIgnores: ['**/assets/{CaseStudyDialog,DevOpsPipelineScene,OrbitControls,TechConstellationScene}-*.js'],
       maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5 MB
       runtimeCaching: [
         {
@@ -173,6 +177,7 @@ export default defineConfig({
   root: path.resolve(import.meta.dirname, "client"),
   publicDir: path.resolve(import.meta.dirname, "client", "public"),
   build: {
+    manifest: true,
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
   },

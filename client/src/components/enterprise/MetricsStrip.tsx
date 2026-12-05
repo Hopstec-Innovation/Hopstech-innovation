@@ -1,8 +1,10 @@
+import { useLocalizedCopy } from "@/content/i18n";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
-import { enterpriseMetrics } from "@/content/enterprise";
+import { enterpriseMetrics as enterpriseMetricsSource } from "@/content/enterprise";
 
 const MetricsStrip = () => {
+  const enterpriseMetrics = useLocalizedCopy(enterpriseMetricsSource);
   return (
     <section className="border-y border-white/5 bg-[var(--hopstec-footer-bg)] py-10">
       <div className="container mx-auto px-4">

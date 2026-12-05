@@ -1,7 +1,9 @@
+import { useLocalizedCopy } from "@/content/i18n";
 import { FadeIn } from "@/components/animations/FadeIn";
-import { enterpriseCraft } from "@/content/enterprise";
+import { enterpriseCraft as enterpriseCraftSource } from "@/content/enterprise";
 
 const CraftChapterIntro = () => {
+  const enterpriseCraft = useLocalizedCopy(enterpriseCraftSource);
   return (
     <section
       id="craft"

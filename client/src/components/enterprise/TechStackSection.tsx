@@ -1,20 +1,27 @@
-import { Suspense } from "react";
-import { Loader2, Sparkles } from "lucide-react";
-import { TechConstellationScene } from "@/components/3d/TechConstellationScene";
+import { en } from "@/content/messages.en";
+import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
+import { lazy } from "react";
+import { Sparkles } from "lucide-react";
+import { DeferredScene } from "./DeferredScene";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { enterpriseTechStack } from "@/content/enterprise";
+import { enterpriseTechStack as enterpriseTechStackSource } from "@/content/enterprise";
+
+const TechConstellationScene = lazy(() => import("@/components/3d/TechConstellationScene").then(module => ({ default: module.TechConstellationScene })));
 
 const categories = [
-  { name: "Frontend", color: "bg-[var(--hopstec-teal)]", count: 4 },
-  { name: "Backend", color: "bg-blue-500", count: 4 },
-  { name: "Database", color: "bg-cyan-500", count: 3 },
-  { name: "DevOps", color: "bg-violet-500", count: 4 },
-  { name: "Tools", color: "bg-emerald-500", count: 3 },
+  { name: en.frontend, color: "bg-[var(--hopstec-teal)]", count: 4 },
+  { name: en.backend, color: "bg-blue-500", count: 4 },
+  { name: en.database, color: "bg-cyan-500", count: 3 },
+  { name: en.devops, color: "bg-violet-500", count: 4 },
+  { name: en.tools, color: "bg-emerald-500", count: 3 },
 ];
 
 const TechStackSection = () => {
+  const enterpriseTechStack = useLocalizedCopy(enterpriseTechStackSource);
+  const { t } = usePublicLocale();
+  const localizedCategories = useLocalizedCopy(categories);
   return (
     <section id="tech-stack" className="bg-slate-900/30 pb-20 pt-12 md:pb-28 md:pt-16">
       <div className="container mx-auto px-4">
@@ -37,24 +44,9 @@ const TechStackSection = () => {
           <FadeIn delay={0.2} className="lg:col-span-2">
             <Card className="overflow-hidden border-slate-700 bg-slate-800/50">
               <CardContent className="p-0">
-                <div className="relative h-[420px] md:h-[500px]">
-                  <Suspense
-                    fallback={
-                      <div className="flex h-full items-center justify-center bg-slate-900/50">
-                        <div className="text-center">
-                          <Loader2 className="mx-auto mb-4 h-12 w-12 animate-spin text-[var(--hopstec-teal)]" />
-                          <p className="text-gray-400">Loading tech stack...</p>
-                        </div>
-                      </div>
-                    }
-                  >
-                    <TechConstellationScene />
-                  </Suspense>
-                </div>
+                <DeferredScene label={t("loadingTechStack")}><TechConstellationScene /></DeferredScene>
                 <div className="border-t border-slate-700 bg-slate-900/50 p-4">
-                  <p className="text-center text-sm text-gray-400">
-                    Drag to rotate · Scroll to zoom · Hover nodes for details
-                  </p>
+                  <p className="text-center text-sm text-gray-400">{t("dragToRotateScrollTo")}</p>
                 </div>
               </CardContent>
             </Card>
@@ -63,9 +55,9 @@ const TechStackSection = () => {
           <FadeIn delay={0.4} className="space-y-4">
             <Card className="border-slate-700 bg-slate-800/50">
               <CardContent className="p-6">
-                <h3 className="mb-4 text-xl font-semibold text-white">Stack categories</h3>
+                <h3 className="mb-4 text-xl font-semibold text-white">{t("stackCategories")}</h3>
                 <div className="space-y-3">
-                  {categories.map((category) => (
+                  {localizedCategories.map((category) => (
                     <div
                       key={category.name}
                       className="flex items-center justify-between rounded-lg border border-slate-700/80 bg-slate-900/50 p-3"

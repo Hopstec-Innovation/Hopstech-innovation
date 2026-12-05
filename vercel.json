@@ -6,6 +6,11 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/aquapulse",
+      "destination": "/hopstec-aqua",
+      "statusCode": 301
+    },
+    {
       "source": "/portfolio",
       "destination": "/",
       "permanent": true
@@ -26,14 +31,36 @@
       "permanent": false
     }
   ],
+  "headers": [
+    {
+      "source": "/client-portal/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/:path*",
       "destination": "/api"
     },
     {
-      "source": "/(.*)",
+      "source": "/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/:page(contact|careers|hopstec-aqua|privacy|terms)",
+      "destination": "/:page.html"
+    },
+    {
+      "source": "/fr",
+      "destination": "/fr.html"
+    },
+    {
+      "source": "/fr/:page(contact|carrieres|hopstec-aqua|confidentialite|conditions)",
+      "destination": "/fr/:page.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/spa.html"
     }
   ]
 }

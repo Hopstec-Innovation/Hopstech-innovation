@@ -1,5 +1,5 @@
 import type { ImgHTMLAttributes } from "react";
-import { getShowcaseOptimizedSrcSet } from "../lib/showcase-images";
+import { getShowcaseDimensions, getShowcaseOptimizedSrcSet } from "../lib/showcase-images";
 
 type ResponsiveShowcaseImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   sizes?: string;
@@ -17,15 +17,16 @@ const ResponsiveShowcaseImage = ({
   }
 
   const optimizedSrcSet = getShowcaseOptimizedSrcSet(src);
+  const dimensions = getShowcaseDimensions(src);
 
   if (!optimizedSrcSet) {
-    return <img src={src} alt={alt} decoding={decoding} {...props} />;
+    return <img src={src} alt={alt} decoding={decoding} {...dimensions} {...props} />;
   }
 
   return (
     <picture>
       <source type="image/webp" srcSet={optimizedSrcSet} sizes={sizes} />
-      <img src={src} alt={alt} decoding={decoding} {...props} />
+      <img src={src} alt={alt} decoding={decoding} {...dimensions} {...props} />
     </picture>
   );
 };

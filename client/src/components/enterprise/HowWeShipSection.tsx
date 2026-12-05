@@ -1,11 +1,15 @@
-import { Suspense } from "react";
-import { Loader2 } from "lucide-react";
-import { DevOpsPipelineScene } from "@/components/3d/DevOpsPipelineScene";
+import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
+import { lazy } from "react";
+import { DeferredScene } from "./DeferredScene";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Card, CardContent } from "@/components/ui/card";
-import { enterpriseHowWeShip } from "@/content/enterprise";
+import { enterpriseHowWeShip as enterpriseHowWeShipSource } from "@/content/enterprise";
+
+const DevOpsPipelineScene = lazy(() => import("@/components/3d/DevOpsPipelineScene").then(module => ({ default: module.DevOpsPipelineScene })));
 
 const HowWeShipSection = () => {
+  const enterpriseHowWeShip = useLocalizedCopy(enterpriseHowWeShipSource);
+  const { t } = usePublicLocale();
   return (
     <section
       id="how-we-ship"
@@ -28,24 +32,9 @@ const HowWeShipSection = () => {
           <FadeIn delay={0.2} className="lg:col-span-2">
             <Card className="overflow-hidden border-slate-700 bg-slate-800/50">
               <CardContent className="p-0">
-                <div className="relative h-[420px] md:h-[500px]">
-                  <Suspense
-                    fallback={
-                      <div className="flex h-full items-center justify-center bg-slate-900/50">
-                        <div className="text-center">
-                          <Loader2 className="mx-auto mb-4 h-12 w-12 animate-spin text-[var(--hopstec-teal)]" />
-                          <p className="text-gray-400">Loading pipeline...</p>
-                        </div>
-                      </div>
-                    }
-                  >
-                    <DevOpsPipelineScene />
-                  </Suspense>
-                </div>
+                <DeferredScene label={t("loadingPipeline")}><DevOpsPipelineScene /></DeferredScene>
                 <div className="border-t border-slate-700 bg-slate-900/50 p-4">
-                  <p className="text-center text-sm text-gray-400">
-                    Interactive 3D pipeline. Drag to explore our delivery workflow.
-                  </p>
+                  <p className="text-center text-sm text-gray-400">{t("interactive3dPipelineDragTo")}</p>
                 </div>
               </CardContent>
             </Card>

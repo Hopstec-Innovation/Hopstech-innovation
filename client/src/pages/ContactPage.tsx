@@ -1,3 +1,4 @@
+import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
 import { useState } from "react";
 import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
 import PageLayout from "../components/PageLayout";
@@ -7,13 +8,13 @@ import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
 import { trpc } from "../lib/trpc";
 import { toast } from "sonner";
-import {
-  enterpriseContact,
-  enterpriseFooter,
-} from "@/content/enterprise";
+import { enterpriseContact as enterpriseContactSource, enterpriseFooter as enterpriseFooterSource } from "@/content/enterprise";
 import "@/components/enterprise/page-surface.css";
 
 const ContactPage = () => {
+  const enterpriseContact = useLocalizedCopy(enterpriseContactSource);
+  const enterpriseFooter = useLocalizedCopy(enterpriseFooterSource);
+  const { t } = usePublicLocale();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,7 +28,7 @@ const ContactPage = () => {
   const contactMutation = trpc.contact.submit.useMutation({
     onSuccess: () => {
       setIsSubmitted(true);
-      toast.success("Message sent successfully!");
+      toast.success(t("messageSentSuccessfully"));
       setFormData({
         name: "",
         email: "",
@@ -38,7 +39,7 @@ const ContactPage = () => {
       });
     },
     onError: (error) => {
-      toast.error(error.message || "Failed to send message. Please try again.");
+      toast.error(error.message || t("failedToSendMessagePlease"));
     },
   });
 
@@ -66,8 +67,7 @@ const ContactPage = () => {
                 <i aria-hidden="true" />
                 {enterpriseContact.kicker}
               </p>
-              <h1 className="page-surface-title">
-                Start a <em>conversation</em>
+              <h1 className="page-surface-title">{t("startA")}<em>{t("conversation")}</em>
               </h1>
               <p className="page-surface-lede">{enterpriseContact.intro}</p>
             </FadeIn>
@@ -159,7 +159,7 @@ const ContactPage = () => {
                     <form onSubmit={handleSubmit} className="space-y-5">
                       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <div className="page-surface-field">
-                          <label htmlFor="name">Name *</label>
+                          <label htmlFor="name">{t("name")}</label>
                           <Input
                             id="name"
                             name="name"
@@ -168,11 +168,11 @@ const ContactPage = () => {
                             value={formData.name}
                             onChange={handleChange}
                             className="text-white"
-                            placeholder="Your name"
+                            placeholder={t("yourName")}
                           />
                         </div>
                         <div className="page-surface-field">
-                          <label htmlFor="email">Email *</label>
+                          <label htmlFor="email">{t("email")}</label>
                           <Input
                             id="email"
                             name="email"
@@ -181,14 +181,14 @@ const ContactPage = () => {
                             value={formData.email}
                             onChange={handleChange}
                             className="text-white"
-                            placeholder="you@company.com"
+                            placeholder={t("youCompanyCom")}
                           />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <div className="page-surface-field">
-                          <label htmlFor="company">Company</label>
+                          <label htmlFor="company">{t("company")}</label>
                           <Input
                             id="company"
                             name="company"
@@ -196,11 +196,11 @@ const ContactPage = () => {
                             value={formData.company}
                             onChange={handleChange}
                             className="text-white"
-                            placeholder="Company name"
+                            placeholder={t("companyName")}
                           />
                         </div>
                         <div className="page-surface-field">
-                          <label htmlFor="phone">Phone</label>
+                          <label htmlFor="phone">{t("phone")}</label>
                           <Input
                             id="phone"
                             name="phone"
@@ -214,7 +214,7 @@ const ContactPage = () => {
                       </div>
 
                       <div className="page-surface-field">
-                        <label htmlFor="subject">Subject *</label>
+                        <label htmlFor="subject">{t("subject")}</label>
                         <Input
                           id="subject"
                           name="subject"
@@ -223,12 +223,12 @@ const ContactPage = () => {
                           value={formData.subject}
                           onChange={handleChange}
                           className="text-white"
-                          placeholder="What should we talk about?"
+                          placeholder={t("whatShouldWeTalkAbout")}
                         />
                       </div>
 
                       <div className="page-surface-field">
-                        <label htmlFor="message">Message *</label>
+                        <label htmlFor="message">{t("message")}</label>
                         <Textarea
                           id="message"
                           name="message"
@@ -236,7 +236,7 @@ const ContactPage = () => {
                           value={formData.message}
                           onChange={handleChange}
                           className="min-h-[150px] text-white"
-                          placeholder="Tell us about your product, platform, or automation needs..."
+                          placeholder={t("tellUsAboutYourProduct")}
                         />
                       </div>
 

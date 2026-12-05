@@ -3,22 +3,24 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera, Environment } from '@react-three/drei';
 import { PipelineNode } from './PipelineNode';
 import { PipelineConnection } from './PipelineConnection';
+import { usePublicLocale } from '@/content/i18n';
+import type { MessageKey } from '@/content/messages.en';
 
 interface PipelineStage {
   id: string;
-  label: string;
+  label: MessageKey;
   position: [number, number, number];
   status: 'pending' | 'running' | 'success' | 'failed';
 }
 
 const initialStages: PipelineStage[] = [
-  { id: 'code', label: 'Code Commit', position: [-4, 0, 0], status: 'success' },
-  { id: 'build', label: 'Build', position: [-2, 1, 0], status: 'success' },
-  { id: 'test', label: 'Test', position: [0, 0, 0], status: 'running' },
-  { id: 'security', label: 'Security Scan', position: [0, -1.5, 0], status: 'pending' },
-  { id: 'deploy-staging', label: 'Deploy Staging', position: [2, 1, 0], status: 'pending' },
-  { id: 'integration', label: 'Integration Tests', position: [2, -1, 0], status: 'pending' },
-  { id: 'deploy-prod', label: 'Deploy Production', position: [4, 0, 0], status: 'pending' },
+  { id: 'code', label: 'pipelineCommit', position: [-4, 0, 0], status: 'success' },
+  { id: 'build', label: 'pipelineBuild', position: [-2, 1, 0], status: 'success' },
+  { id: 'test', label: 'pipelineTest', position: [0, 0, 0], status: 'running' },
+  { id: 'security', label: 'pipelineSecurityScan', position: [0, -1.5, 0], status: 'pending' },
+  { id: 'deploy-staging', label: 'pipelineStaging', position: [2, 1, 0], status: 'pending' },
+  { id: 'integration', label: 'pipelineIntegrationTests', position: [2, -1, 0], status: 'pending' },
+  { id: 'deploy-prod', label: 'pipelineProduction', position: [4, 0, 0], status: 'pending' },
 ];
 
 const connections = [
@@ -32,6 +34,7 @@ const connections = [
 ];
 
 export function DevOpsPipelineScene() {
+  const { t } = usePublicLocale();
   const [stages, setStages] = useState<PipelineStage[]>(initialStages);
   const [currentStageIndex, setCurrentStageIndex] = useState(2);
 
@@ -105,7 +108,7 @@ export function DevOpsPipelineScene() {
         <PipelineNode
           key={stage.id}
           position={stage.position}
-          label={stage.label}
+          label={t(stage.label)}
           status={stage.status}
           onClick={() => console.log(`Clicked: ${stage.label}`)}
         />

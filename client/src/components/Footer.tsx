@@ -1,19 +1,21 @@
-import { Link } from "wouter";
+import { LanguageSwitch, PublicLink, useLocalizedCopy, usePublicLocale } from "@/content/i18n";
 import { ArrowUpRight, Linkedin } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
-import { enterpriseFooter } from "@/content/enterprise";
+import { enterpriseFooter as enterpriseFooterSource } from "@/content/enterprise";
 import { handleSectionLink } from "@/lib/scrollToSection";
 import frenchTechGrandParisLogo from "@/assets/Logo_FT_GrandParis_FondBlanc.png";
 import "./enterprise/footer.css";
 
 const Footer = () => {
+  const enterpriseFooter = useLocalizedCopy(enterpriseFooterSource);
+  const { t, href: localHref } = usePublicLocale();
   const currentYear = new Date().getFullYear();
 
   const handleNavClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
-    if (handleSectionLink(href)) {
+    if (handleSectionLink(localHref(href))) {
       event.preventDefault();
     }
   };
@@ -34,17 +36,13 @@ const Footer = () => {
 
     if (link.href.startsWith("/#")) {
       return (
-        <a href={link.href} onClick={(event) => handleNavClick(event, link.href)}>
+        <PublicLink href={link.href} onClick={(event) => handleNavClick(event, link.href)}>
           {link.label}
-        </a>
+        </PublicLink>
       );
     }
 
-    return (
-      <Link href={link.href}>
-        <a>{link.label}</a>
-      </Link>
-    );
+    return <PublicLink href={link.href}>{link.label}</PublicLink>;
   };
 
   return (
@@ -52,14 +50,12 @@ const Footer = () => {
       <div className="site-footer-inner">
         <div className="site-footer-top">
           <div className="site-footer-brand">
-            <Link href="/">
-              <a className="site-footer-brand-link">
+            <PublicLink href="/" className="site-footer-brand-link">
                 <BrandLogo size="md" showRing={false} />
                 <span className="site-footer-brand-name">
                   {enterpriseFooter.companyName}
                 </span>
-              </a>
-            </Link>
+            </PublicLink>
             <p className="site-footer-tagline">{enterpriseFooter.tagline}</p>
             <div className="site-footer-contact">
               <span>{enterpriseFooter.address}</span>
@@ -71,7 +67,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="site-footer-col-title">Company</h3>
+            <h2 className="site-footer-col-title">{t("company")}</h2>
             <ul className="site-footer-list">
               {enterpriseFooter.companyLinks.map((link) => (
                 <li key={link.label}>{renderLink(link)}</li>
@@ -80,7 +76,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="site-footer-col-title">Work</h3>
+            <h2 className="site-footer-col-title">{t("work")}</h2>
             <ul className="site-footer-list">
               {enterpriseFooter.workLinks.map((link) => (
                 <li key={link.label}>{renderLink(link)}</li>
@@ -89,7 +85,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="site-footer-col-title">Clients</h3>
+            <h2 className="site-footer-col-title">{t("clients")}</h2>
             <ul className="site-footer-list">
               {enterpriseFooter.clientLinks.map((link) => (
                 <li key={link.label}>{renderLink(link)}</li>
@@ -108,7 +104,10 @@ const Footer = () => {
           >
             <img
               src={frenchTechGrandParisLogo}
-              alt="La French Tech Grand Paris"
+              alt={t("laFrenchTechGrandParis")}
+              width={883}
+              height={1093}
+              loading="lazy"
             />
             <span>{enterpriseFooter.frenchTech.label}</span>
           </a>
@@ -117,14 +116,12 @@ const Footer = () => {
 
         <div className="site-footer-bottom">
           <p className="site-footer-copy">
-            © {currentYear} {enterpriseFooter.companyName}. All rights reserved.
-          </p>
-          <nav className="site-footer-legal" aria-label="Legal">
+            © {currentYear} {enterpriseFooter.companyName}{t("allRightsReserved")}</p>
+          <nav className="site-footer-legal" aria-label={t("legal")}>
             {enterpriseFooter.legalLinks.map((link) => (
-              <Link key={link.label} href={link.href}>
-                <a>{link.label}</a>
-              </Link>
+              <PublicLink key={link.label} href={link.href}>{link.label}</PublicLink>
             ))}
+            <LanguageSwitch />
           </nav>
           <div className="site-footer-social">
             {enterpriseFooter.socialLinks.map((link) => (

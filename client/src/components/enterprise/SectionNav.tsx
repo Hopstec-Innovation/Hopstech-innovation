@@ -1,9 +1,11 @@
+import { PublicLink, useLocalizedCopy, usePublicLocale } from "@/content/i18n";
 import { useEffect, useState } from "react";
-import { Link } from "wouter";
-import { enterpriseSectionNav } from "@/content/enterprise";
+import { enterpriseSectionNav as enterpriseSectionNavSource } from "@/content/enterprise";
 import { handleSectionLink } from "@/lib/scrollToSection";
 
 const SectionNav = () => {
+  const enterpriseSectionNav = useLocalizedCopy(enterpriseSectionNavSource);
+  const { t, href } = usePublicLocale();
   const [visible, setVisible] = useState(false);
   const [activeId, setActiveId] = useState("about");
 
@@ -36,7 +38,7 @@ const SectionNav = () => {
 
   return (
     <nav
-      aria-label="Page sections"
+      aria-label={t("pageSections")}
       className="fixed left-1/2 top-20 z-40 hidden -translate-x-1/2 md:block"
     >
       <div className="flex items-center gap-1 rounded-full border border-white/10 bg-slate-900/95 px-2 py-1.5 shadow-lg backdrop-blur-md">
@@ -45,19 +47,17 @@ const SectionNav = () => {
 
           if (item.href) {
             return (
-              <Link key={item.id} href={item.href}>
-                <a className="rounded-full px-3 py-1.5 text-xs font-medium text-gray-400 transition-colors hover:text-[var(--hopstec-teal)]">
+              <PublicLink key={item.id} href={item.href} className="rounded-full px-3 py-1.5 text-xs font-medium text-gray-400 transition-colors hover:text-[var(--hopstec-teal)]">
                   {item.label}
-                </a>
-              </Link>
+              </PublicLink>
             );
           }
 
           return (
             <a
               key={item.id}
-              href={`/#${item.id}`}
-              onClick={(event) => handleSectionLink(`/#${item.id}`)}
+              href={href(`/#${item.id}`)}
+              onClick={event => { if (handleSectionLink(href(`/#${item.id}`))) event.preventDefault(); }}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                 isActive
                   ? "bg-[var(--hopstec-teal)]/15 text-[var(--hopstec-teal)]"

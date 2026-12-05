@@ -23,7 +23,7 @@ PAIRS = (
     ("/careers", "/fr/carrieres", "Build software that ships", "Développez des logiciels"),
     ("/hopstec-aqua", "/fr/hopstec-aqua", "Hopstec Aqua", "Hopstec Aqua"),
     ("/privacy", "/fr/confidentialite", "Privacy Policy", "Politique de confidentialité"),
-    ("/terms", "/fr/conditions", "Terms of Service", "Conditions d’utilisation"),
+    ("/terms", "/fr/conditions", "Terms of use", "Conditions d’utilisation"),
 )
 DISCLAIMER = {
     "en": "20Hecto is a wellness and nutrition companion. It is not a medical device and does not provide medical advice, diagnosis, or treatment. Content and AI insights are for general informational purposes only and are not intended to diagnose, treat, cure, or prevent any disease. Always consult a qualified healthcare professional for medical advice, diagnosis, or treatment.",
@@ -191,7 +191,8 @@ def main():
         if en_text != fr_text:
             check(not any(fr_text.casefold() in p.casefold() for p in en_blocks), en, "French route copy leaked")
             check(not any(en_text.casefold() in p.casefold() for p in fr_blocks), fr, "English route copy leaked")
-        common = set(p for p in pages[en].paragraphs if len(p.split()) >= 8) & set(pages[fr].paragraphs)
+        shared_address = "Hopstec Innovation, 47 Rue Vivienne, 75002 Paris, France."
+        common = (set(p for p in pages[en].paragraphs if len(p.split()) >= 8) & set(pages[fr].paragraphs)) - {shared_address}
         check(not common, fr, "paragraphs duplicated from English")
 
     status, headers, _ = fetch(base, "/aquapulse")

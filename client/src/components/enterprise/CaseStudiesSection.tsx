@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { en } from "@/content/messages.en";
+import { PublicLink, useLocalizedCopy, usePublicLocale } from "@/content/i18n";
+import { lazy, Suspense, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -11,10 +13,6 @@ import {
 import ResponsiveShowcaseImage from "@/components/ResponsiveShowcaseImage";
 import {
   Dialog,
-  DialogContent,
-  DialogClose,
-  DialogDescription,
-  DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
@@ -22,6 +20,8 @@ import {
   type EnterpriseCaseStudy,
 } from "@/content/enterprise";
 import "./case-studies.css";
+
+const CaseStudyDialog = lazy(() => import("./CaseStudyDialog"));
 
 type ProjectPresentation = {
   name: string;
@@ -34,56 +34,56 @@ type ProjectPresentation = {
 
 const presentation: Record<string, ProjectPresentation> = {
   "20hecto": {
-    name: "20Hecto",
-    discipline: "HealthTech · Web & mobile",
-    headline: "Personal health.\nA more connected picture.",
+    name: en.text20hecto,
+    discipline: en.healthtechWebMobile,
+    headline: en.personalHealthAMoreConnected,
     description:
-      "Precision nutrition, metabolic insights, and practitioner care — brought together around the person.",
-    outcome: "Patient-controlled access to practitioner care",
-    category: "Digital products",
+      en.mealPhotoLoggingMetabolicInsights,
+    outcome: en.youDecideWhatYouShare,
+    category: en.digitalProducts,
   },
   guardian: {
-    name: "Hopstec Guardian",
-    discipline: "Cybersecurity · Applied AI",
-    headline: "From isolated signals\nto connected investigations.",
+    name: en.hopstecGuardian,
+    discipline: en.cybersecurityAppliedAi,
+    headline: en.fromIsolatedSignalsToConnected,
     description:
-      "Three AI-assisted agents. One investigation workspace. Context that stays with every case.",
-    outcome: "Traceable investigations with persistent context",
-    category: "Digital products",
+      en.threeAiAssistedAgentsOne,
+    outcome: en.traceableInvestigationsWithPersistentContext,
+    category: en.digitalProducts,
   },
-  aquapulse: {
-    name: "AquaPulse AP-100",
-    discipline: "Connected hardware · IoT",
-    headline: "Every drop.\nIn the picture.",
+  "hopstec-aqua": {
+    name: en.hopstecAquaHa100,
+    discipline: en.connectedHardwareIot,
+    headline: en.everyDropInThePicture,
     description:
-      "From a physical sensor to a live dashboard: water monitoring with visibility at every layer.",
-    outcome: "Hardware, firmware, and cloud — built together",
-    category: "Connected systems",
+      en.fromAPhysicalSensorTo,
+    outcome: en.hardwareFirmwareAndCloudBuilt,
+    category: en.connectedSystems,
   },
   talaria: {
-    name: "Talaria",
-    discipline: "Industrial operations · Automation",
-    headline: "Complex logistics.\nOne clear view.",
+    name: en.talaria,
+    discipline: en.industrialOperationsAutomation,
+    headline: en.complexLogisticsOneClearView,
     description:
-      "A central workspace connecting shipments, inventory, and the people keeping production moving.",
-    outcome: "A single source of truth for operations teams",
-    category: "Internal platforms",
+      en.aCentralWorkspaceConnectingShipments,
+    outcome: en.aSingleSourceOfTruth,
+    category: en.internalPlatforms,
   },
   prestige: {
-    name: "Prestige + Hopsvoir",
-    discipline: "Customer app · Operations platform",
-    headline: "Front of house meets\noperational control.",
+    name: en.prestigeHopsvoir,
+    discipline: en.customerAppOperationsPlatform,
+    headline: en.frontOfHouseMeetsOperational,
     description:
-      "A premium booking experience for customers, with a live operating system for the team delivering every wash.",
-    outcome: "The customer journey and daily operations, connected",
-    category: "Digital products",
+      en.aPremiumBookingExperienceFor,
+    outcome: en.theCustomerJourneyAndDaily,
+    category: en.digitalProducts,
   },
 };
 
 const projectOrder = [
   "20hecto",
   "guardian",
-  "aquapulse",
+  "hopstec-aqua",
   "talaria",
   "prestige",
 ];
@@ -91,217 +91,129 @@ const projects = [...enterpriseCaseStudies.items].sort(
   (a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id)
 );
 const filters = [
-  "All work",
-  "Digital products",
-  "Connected systems",
-  "Internal platforms",
+  en.allWork,
+  en.digitalProducts,
+  en.connectedSystems,
+  en.internalPlatforms,
 ];
 
-type ProjectGalleryImage = {
-  src: string;
-  alt: string;
-  label: string;
-};
 
-const projectGalleries: Partial<Record<string, ProjectGalleryImage[]>> = {
-  "20hecto": [
-    {
-      src: "/showcase/real/20hecto-metabolic-score.jpeg",
-      alt: "20Hecto mobile dashboard showing a metabolic score and seven-day stability",
-      label: "Metabolic health dashboard",
-    },
-    {
-      src: "/showcase/real/20hecto-sign-in.jpeg",
-      alt: "20Hecto mobile sign-in screen",
-      label: "Secure member access",
-    },
-  ],
-  guardian: [
-    {
-      src: "/showcase/real/guardian-home.jpeg",
-      alt: "Hopstec Guardian introduction to the AI agents guarding a business",
-      label: "Guardian overview",
-    },
-    {
-      src: "/showcase/real/guardian-agent-team.jpeg",
-      alt: "Guardian agent team: Orion, Vega, Atlas, and Iris",
-      label: "The agent team",
-    },
-    {
-      src: "/showcase/real/guardian-orion.jpeg",
-      alt: "Orion lead orchestrator capabilities",
-      label: "Orion · Orchestration",
-    },
-    {
-      src: "/showcase/real/guardian-vega-atlas.jpeg",
-      alt: "Vega phishing agent and Atlas anti-money-laundering agent capabilities",
-      label: "Vega + Atlas",
-    },
-    {
-      src: "/showcase/real/guardian-iris-workflow.jpeg",
-      alt: "Iris identity defence agent and mission workflow",
-      label: "Iris + mission workflow",
-    },
-  ],
-  prestige: [
-    {
-      src: "/showcase/real/prestige-customer-booking.jpeg",
-      alt: "Prestige customer car wash booking application",
-      label: "Prestige · Customer experience",
-    },
-    {
-      src: "/showcase/real/hopsvoir-live-queue.jpeg",
-      alt: "Hopsvoir live car wash operations queue",
-      label: "Hopsvoir · Live operations",
-    },
-    {
-      src: "/showcase/real/hopsvoir-start-carwash.jpeg",
-      alt: "Hopsvoir license plate capture workflow",
-      label: "Hopsvoir · Vehicle intake",
-    },
-    {
-      src: "/showcase/real/hopsvoir-revenue-overview.jpeg",
-      alt: "Hopsvoir revenue overview dashboard",
-      label: "Hopsvoir · Revenue overview",
-    },
-    {
-      src: "/showcase/real/hopsvoir-revenue-analytics.jpeg",
-      alt: "Hopsvoir revenue trend and service analytics",
-      label: "Hopsvoir · Analytics",
-    },
-    {
-      src: "/showcase/real/hopsvoir-inventory.jpeg",
-      alt: "Hopsvoir inventory and low-stock management screen",
-      label: "Hopsvoir · Inventory",
-    },
-  ],
-};
 
 function HealthVisual() {
+  const { t } = usePublicLocale();
   return (
     <div
       className="work-health-art"
-      aria-label="Real 20Hecto mobile product screens showing metabolic insights and secure access"
+      aria-label={t("text20hectoMobileAppScreensShowing")}
       role="img"
     >
-      <div className="work-health-wordmark">
-        20Hecto<span>PRECISION METABOLIC NUTRITION</span>
+      <div className="work-health-wordmark">{t("text20hecto")}<span>{t("nutritionAndMetabolicWellness")}</span>
       </div>
       <div className="work-health-orbit" />
-      <div className="work-health-caption">
-        Metabolic health,
-        <br />
-        made personal.
-      </div>
+      <div className="work-health-caption">{t("metabolicHealth")}<br />{t("madePersonal")}</div>
       <div className="work-real-device work-real-device-health-secondary">
-        <img src="/showcase/real/20hecto-sign-in.jpeg" alt="" loading="lazy" />
+        <ResponsiveShowcaseImage src="/showcase/real/20hecto-sign-in.jpeg" alt="" loading="lazy" />
       </div>
       <div className="work-real-device work-real-device-health-primary">
-        <img
+        <ResponsiveShowcaseImage
           src="/showcase/real/20hecto-metabolic-score.jpeg"
           alt=""
           loading="lazy"
         />
       </div>
       <div className="work-platform-note">
-        <span>LIVE</span>
-        <strong>iOS + Google Play</strong>
+        <span>{t("live")}</span>
+        <strong>{t("iosGooglePlay")}</strong>
       </div>
-      <span className="work-art-footnote">REAL PRODUCT / iOS + ANDROID</span>
+      <span className="work-art-footnote">{t("realProductIosAndroid")}</span>
     </div>
   );
 }
 
 function GuardianVisual() {
+  const { t } = usePublicLocale();
   return (
     <div
       className="work-guardian-art"
       role="img"
-      aria-label="Real Hopstec Guardian screens introducing Orion, Vega, Atlas, and Iris"
+      aria-label={t("realHopstecGuardianScreensIntroducing")}
     >
       <div className="work-art-topline">
         <span>
-          <ShieldCheck size={16} /> HOPSTEC GUARDIAN
-        </span>
-        <span>CYBERSECURITY</span>
+          <ShieldCheck size={16} />{t("hopstecGuardian207")}</span>
+        <span>{t("cybersecurity")}</span>
       </div>
       <div className="work-guardian-screen work-guardian-screen-agents">
-        <img
+        <ResponsiveShowcaseImage
           src="/showcase/real/guardian-agent-team.jpeg"
           alt=""
           loading="lazy"
         />
       </div>
       <div className="work-guardian-screen work-guardian-screen-home">
-        <img src="/showcase/real/guardian-home.jpeg" alt="" loading="lazy" />
+        <ResponsiveShowcaseImage src="/showcase/real/guardian-home.jpeg" alt="" loading="lazy" />
       </div>
       <div className="work-security-caption">
-        <span>ORION · VEGA · ATLAS · IRIS</span>
-        <strong>Meet the agents on duty.</strong>
+        <span>{t("orionVegaAtlasIris")}</span>
+        <strong>{t("meetTheAgentsOnDuty")}</strong>
       </div>
-      <span className="work-art-footnote">REAL PRODUCT / AGENT WORKSPACE</span>
+      <span className="work-art-footnote">{t("realProductAgentWorkspace")}</span>
     </div>
   );
 }
 
 function PrestigeVisual() {
+  const { t } = usePublicLocale();
   return (
     <div
       className="work-prestige-art"
       role="img"
-      aria-label="Real Prestige customer booking and Hopsvoir car wash operations screens"
+      aria-label={t("realPrestigeCustomerBookingAnd")}
     >
       <div className="work-art-topline">
         <span>
-          <Activity size={16} /> PRESTIGE × HOPSVOIR
-        </span>
-        <span>CUSTOMER + OPERATIONS</span>
+          <Activity size={16} />{t("prestigeHopsvoir213")}</span>
+        <span>{t("customerOperations")}</span>
       </div>
       <div className="work-prestige-screen work-prestige-screen-customer">
-        <img
+        <ResponsiveShowcaseImage
           src="/showcase/real/prestige-customer-booking.jpeg"
           alt=""
           loading="lazy"
         />
-        <span>PRESTIGE / CUSTOMER</span>
+        <span>{t("prestigeCustomer")}</span>
       </div>
       <div className="work-prestige-screen work-prestige-screen-ops">
-        <img
+        <ResponsiveShowcaseImage
           src="/showcase/real/hopsvoir-live-queue.jpeg"
           alt=""
           loading="lazy"
         />
-        <span>HOPSVOIR / OPERATIONS</span>
+        <span>{t("hopsvoirOperations")}</span>
       </div>
-      <span className="work-art-footnote">ONE SERVICE / TWO EXPERIENCES</span>
+      <span className="work-art-footnote">{t("oneServiceTwoExperiences")}</span>
     </div>
   );
 }
 
 function ProjectVisual({ study }: { study: EnterpriseCaseStudy }) {
+  const { t } = usePublicLocale();
   if (study.id === "20hecto") return <HealthVisual />;
   if (study.id === "guardian") return <GuardianVisual />;
   if (study.id === "prestige") return <PrestigeVisual />;
-  if (study.id === "aquapulse")
+  if (study.id === "hopstec-aqua")
     return (
       <div className="work-aqua-art">
         <div className="work-art-topline">
           <span>
-            <Droplets size={17} /> AQUAPULSE
-          </span>
-          <span>AP–100</span>
+            <Droplets size={17} />{t("hopstecAqua")}</span>
+          <span>{t("ha100")}</span>
         </div>
         <div className="work-water-orbit" aria-hidden="true" />
         <div className="work-aqua-label">
           <Droplets size={30} strokeWidth={1.2} />
-          <strong>
-            Physical.
-            <br />
-            Digital.
-            <br />
-            Connected.
-          </strong>
-          <span>ESP32 → MQTT → CLOUD</span>
+          <strong>{t("physical")}<br />{t("digital")}<br />{t("connected")}</strong>
+          <span>{t("esp32MqttCloud")}</span>
         </div>
         <div className="work-aqua-phone">
           <ResponsiveShowcaseImage
@@ -311,9 +223,7 @@ function ProjectVisual({ study }: { study: EnterpriseCaseStudy }) {
             loading="lazy"
           />
         </div>
-        <span className="work-art-footnote">
-          CONNECTED DEVICE / LIVE DASHBOARD
-        </span>
+        <span className="work-art-footnote">{t("connectedDeviceLiveDashboard")}</span>
       </div>
     );
   return (
@@ -329,8 +239,8 @@ function ProjectVisual({ study }: { study: EnterpriseCaseStudy }) {
         </span>
         <span>
           {study.id === "talaria"
-            ? "OPERATIONS, IN SYNC"
-            : "CAPE TOWN, SOUTH AFRICA"}
+            ? t("operationsInSync")
+            : t("capeTownSouthAfrica")}
         </span>
       </div>
       <div className="work-browser-window">
@@ -359,11 +269,14 @@ function ProjectVisual({ study }: { study: EnterpriseCaseStudy }) {
   );
 }
 
-function ProjectCard({ study }: { study: EnterpriseCaseStudy }) {
-  const project = presentation[study.id];
+function ProjectCard({ study: source }: { study: EnterpriseCaseStudy }) {
+  const { t, format } = usePublicLocale();
+  const study = useLocalizedCopy(source);
+  const project = useLocalizedCopy(presentation[study.id]);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const number = String(projectOrder.indexOf(study.id) + 1).padStart(2, "0");
   const primaryVisitLabel =
-    study.id === "prestige" ? "Visit Prestige" : `Visit ${project.name}`;
+    format("visitName", { name: study.id === "prestige" ? "Prestige" : project.name });
   return (
     <article
       className={`work-project work-project-${study.id}`}
@@ -385,96 +298,20 @@ function ProjectCard({ study }: { study: EnterpriseCaseStudy }) {
           <p>{project.outcome}</p>
         </div>
         <div className="work-project-actions">
-          <Dialog>
+          <Dialog open={detailsOpen} onOpenChange={setDetailsOpen}>
             <DialogTrigger asChild>
               <button
                 className="work-case-button"
-                aria-label={`Explore ${project.name} case study`}
-              >
-                Explore case study <ArrowRight size={17} />
+                aria-label={format("exploreNameCaseStudy", { name: project.name })}
+              >{t("exploreCaseStudy")}<ArrowRight size={17} />
               </button>
             </DialogTrigger>
-            <DialogContent className="work-case-dialog sm:max-w-3xl">
-              <div className="work-dialog-intro">
-                <p className="work-dialog-eyebrow">
-                  SELECTED WORK / {number} — {project.discipline}
-                </p>
-                <DialogTitle className="work-dialog-title">
-                  {study.title}
-                </DialogTitle>
-                <DialogDescription className="work-dialog-description">
-                  {study.summary}
-                </DialogDescription>
-              </div>
-              <div className="work-dialog-specs">
-                <div>
-                  <span>Technology</span>
-                  <p>{study.techStack}</p>
-                </div>
-                <div>
-                  <span>Deployment</span>
-                  <p>{study.deployment}</p>
-                </div>
-              </div>
-              {projectGalleries[study.id] && (
-                <div
-                  className="work-dialog-gallery"
-                  aria-label={`${project.name} product screens`}
-                >
-                  {projectGalleries[study.id]?.map(image => (
-                    <figure key={image.src}>
-                      <img src={image.src} alt={image.alt} loading="lazy" />
-                      <figcaption>{image.label}</figcaption>
-                    </figure>
-                  ))}
-                </div>
-              )}
-              <div className="work-dialog-story">
-                {study.details.map((detail, index) => (
-                  <section key={detail.heading}>
-                    <span className="work-detail-number">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h3>{detail.heading}</h3>
-                      <p>{detail.body}</p>
-                    </div>
-                  </section>
-                ))}
-              </div>
-              {study.url && (
-                <div className="work-dialog-links">
-                  <a
-                    className="work-dialog-link"
-                    href={study.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {primaryVisitLabel}
-                    <ArrowUpRight size={18} />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                  {study.relatedLinks?.map(link => (
-                    <a
-                      key={link.url}
-                      className="work-dialog-link work-dialog-link-secondary"
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {link.label}
-                      <ArrowUpRight size={18} />
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ))}
-                </div>
-              )}
-              <DialogClose asChild>
-                <button className="work-dialog-back">
-                  Back to the collection
-                </button>
-              </DialogClose>
-            </DialogContent>
+            {detailsOpen && (
+              <Suspense fallback={null}>
+                <CaseStudyDialog study={study} number={number} discipline={project.discipline}
+                  disciplineName={project.name} primaryVisitLabel={primaryVisitLabel} />
+              </Suspense>
+            )}
           </Dialog>
           {study.url ? (
             <div className="work-project-links">
@@ -483,7 +320,7 @@ function ProjectCard({ study }: { study: EnterpriseCaseStudy }) {
                 href={study.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${primaryVisitLabel} (opens in a new tab)`}
+                aria-label={format("labelOpensInANew", { label: primaryVisitLabel })}
                 title={primaryVisitLabel}
               >
                 <ArrowUpRight size={21} />
@@ -495,7 +332,7 @@ function ProjectCard({ study }: { study: EnterpriseCaseStudy }) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${link.label} (opens in a new tab)`}
+                  aria-label={format("labelOpensInANew", { label: link.label })}
                   title={link.label}
                 >
                   <ArrowUpRight size={21} />
@@ -503,7 +340,7 @@ function ProjectCard({ study }: { study: EnterpriseCaseStudy }) {
               ))}
             </div>
           ) : (
-            <span className="work-private-label">Internal platform</span>
+            <span className="work-private-label">{t("internalPlatform")}</span>
           )}
         </div>
       </div>
@@ -512,10 +349,14 @@ function ProjectCard({ study }: { study: EnterpriseCaseStudy }) {
 }
 
 export default function CaseStudiesSection() {
-  const [activeFilter, setActiveFilter] = useState("All work");
+  const { t, format } = usePublicLocale();
+  const [activeFilter, setActiveFilter] = useState<string>(en.allWork);
+  const localizedFilters = useLocalizedCopy(filters);
+  const localizedIntro = useLocalizedCopy(enterpriseCaseStudies.intro);
+  const localizedActiveFilter = useLocalizedCopy(activeFilter);
   const visibleProjects = projects.filter(
     study =>
-      activeFilter === "All work" ||
+      activeFilter === en.allWork ||
       presentation[study.id].category === activeFilter
   );
   return (
@@ -527,19 +368,15 @@ export default function CaseStudiesSection() {
       <div className="work-container">
         <div className="work-section-kicker">
           <span>
-            <i /> THE HOPSTEC COLLECTION
-          </span>
-          <span>DESIGNED. ENGINEERED. SHIPPED.</span>
+            <i />{t("theHopstecCollection")}</span>
+          <span>{t("designedEngineeredShipped")}</span>
         </div>
         <div className="work-heading-row">
-          <h2 id="work-heading">
-            Built to make
-            <br />a <em>difference.</em>
+          <h2 id="work-heading">{t("builtToMake")}<br />{t("a")}<em>{t("difference")}</em>
           </h2>
           <div>
-            <p>{enterpriseCaseStudies.intro}</p>
-            <a href="#work-gallery">
-              Discover the work <ArrowDown size={16} />
+            <p>{localizedIntro}</p>
+            <a href="#work-gallery">{t("discoverTheWork")}<ArrowDown size={16} />
             </a>
           </div>
         </div>
@@ -547,18 +384,18 @@ export default function CaseStudiesSection() {
           <div
             className="work-filters"
             role="group"
-            aria-label="Filter projects"
+            aria-label={t("filterProjects")}
           >
-            {filters.map(filter => (
+            {filters.map((filter, index) => (
               <button
                 key={filter}
                 aria-pressed={activeFilter === filter}
                 onClick={() => setActiveFilter(filter)}
               >
-                {filter}
+                {localizedFilters[index]}
                 <span>
                   {String(
-                    filter === "All work"
+                    filter === en.allWork
                       ? projects.length
                       : projects.filter(
                           study => presentation[study.id].category === filter
@@ -568,11 +405,10 @@ export default function CaseStudiesSection() {
               </button>
             ))}
           </div>
-          <span className="work-gallery-label">SELECTED WORK</span>
+          <span className="work-gallery-label">{t("selectedWork240")}</span>
         </div>
         <p className="sr-only" aria-live="polite">
-          {visibleProjects.length} projects shown
-          {activeFilter !== "All work" ? ` in ${activeFilter}` : ""}
+          {format(activeFilter === en.allWork ? "countProjectsShown" : "countProjectsShownInFilter", { count: visibleProjects.length, filter: localizedActiveFilter })}
         </p>
         <div className="work-project-grid">
           {visibleProjects.map(study => (
@@ -581,12 +417,11 @@ export default function CaseStudiesSection() {
         </div>
         <div className="work-closing">
           <div>
-            <span>YOUR NEXT CHAPTER</span>
-            <p>Something ambitious in mind?</p>
+            <span>{t("yourNextChapter")}</span>
+            <p>{t("somethingAmbitiousInMind")}</p>
           </div>
-          <a href="/contact">
-            Let’s build it together <ArrowUpRight size={20} />
-          </a>
+          <PublicLink href="/contact">{t("letSBuildItTogether")}<ArrowUpRight size={20} />
+          </PublicLink>
         </div>
       </div>
     </section>
