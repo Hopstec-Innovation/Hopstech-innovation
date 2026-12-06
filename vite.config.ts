@@ -91,7 +91,7 @@ const plugins = [
     },
     workbox: {
       navigateFallbackDenylist: [
-        /^\/(?:contact|careers|aquapulse|hopstec-aqua|privacy|terms|fr(?:\/.*)?)(?:\?|$)/,
+        /^\/(?:contact|careers|aquapulse|hopstec-aqua|privacy|terms|case-studies\/.*|fr(?:\/.*)?)(?:\?|$)/,
       ],
       globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2}'],
       globIgnores: ['**/assets/{CaseStudyDialog,DevOpsPipelineScene,OrbitControls,TechConstellationScene}-*.js'],

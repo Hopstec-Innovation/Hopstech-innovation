@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { createServer, type Manifest } from "vite";
-import { alternateLinks, routes, SITE_URL, type PublicPageId } from "../client/src/content/public-routes";
+import { alternateLinks, publicRoutes, routes, SITE_URL, type PublicPageId } from "../client/src/content/public-routes";
 import { escapeMarkup, publicHead, productCopy, PRODUCT_URLS } from "../client/src/content/public-seo";
 
 const dist = resolve("dist/public");
@@ -12,9 +12,19 @@ const sourceFiles: Record<PublicPageId, string> = {
   aqua: "HopstecAquaPage",
   privacy: "PrivacyPage",
   terms: "TermsPage",
+  talaria: "CaseStudyPage",
+  prestige: "CaseStudyPage",
 };
-// All public route markup and metadata were revised on this date.
-const lastModified = "2026-12-05";
+const lastModified: Record<PublicPageId, string> = {
+  home: "2026-12-06",
+  contact: "2026-12-05",
+  careers: "2026-12-05",
+  aqua: "2026-12-06",
+  privacy: "2026-12-05",
+  terms: "2026-12-05",
+  talaria: "2026-12-06",
+  prestige: "2026-12-06",
+};
 
 function routeStyles(manifest: Manifest, page: PublicPageId) {
   const styles = new Set<string>();
@@ -35,7 +45,7 @@ function sitemap() {
   const entries = routes.map(route => [
     "  <url>",
     `    <loc>${SITE_URL}${route.path}</loc>`,
-    `    <lastmod>${lastModified}</lastmod>`,
+    `    <lastmod>${lastModified[route.id]}</lastmod>`,
     ...Object.entries(alternateLinks(route.id)).map(([locale, href]) =>
       `    <xhtml:link rel="alternate" hreflang="${locale}" href="${href}" />`
     ),
@@ -63,6 +73,8 @@ try {
     typeof import("../client/src/prerender");
   const { enterpriseAbout, enterpriseServices, enterpriseFooter } = await vite.ssrLoadModule("/src/content/enterprise.ts") as
     typeof import("../client/src/content/enterprise");
+  const { getClientCaseStudy } = await vite.ssrLoadModule("/src/content/client-case-studies.ts") as
+    typeof import("../client/src/content/client-case-studies");
 
   await writeFile(
     resolve(dist, "spa.html"),
@@ -101,6 +113,13 @@ try {
     `- [20Hecto](${PRODUCT_URLS.twentyHecto}): ${productCopy.en.positioning} ${productCopy.en.disclaimer}`,
     `- [Hopstec Guardian](${PRODUCT_URLS.guardian}): ${productCopy.en.guardian}.`,
     `- [Hopstec Aqua](${PRODUCT_URLS.aqua}): ${productCopy.en.aqua}.`,
+    "",
+    "## Client case studies",
+    "",
+    ...(["talaria", "prestige"] as const).map(id => {
+      const { name, project } = getClientCaseStudy(id);
+      return `- [${name}](${SITE_URL}${publicRoutes[id].en}): ${project.summary}`;
+    }),
     "",
     "## Contact",
     "",

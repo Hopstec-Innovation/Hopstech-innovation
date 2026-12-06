@@ -1,17 +1,15 @@
 import { PRODUCT_URLS } from "@/content/public-seo";
 import { en } from "@/content/messages.en";
-import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
+import { PublicLink, useLocalizedCopy, usePublicLocale } from "@/content/i18n";
 import { useRef, useState } from "react";
-import { PublicLink } from "@/content/i18n";
 import {
   ArrowRight,
   Bell,
   CheckCircle2,
-  Clock3,
-  Droplets,
   Expand,
   Gauge,
   Home,
+  Mail,
   ShieldCheck,
   ShoppingCart,
   Smartphone,
@@ -31,71 +29,9 @@ import { trpc } from "../lib/trpc";
 import { AquaScreen, aquaScreens } from "../components/enterprise/AquaScreen";
 import ResponsiveShowcaseImage from "../components/ResponsiveShowcaseImage";
 
-const plansSource = [
-  {
-    id: "starter",
-    name: en.starterProtection,
-    price: en.eur89,
-    note: en.devicePreOrder,
-    eyebrow: en.forSingleHomeProtection,
-    description: en.bestForEarlyCustomersWho,
-    features: [
-      en.text1HopstecAquaHa100,
-      en.leakDetectionAndAutoShutoff,
-      en.mobileAppAccess,
-      en.installationGuidance,
-    ],
-    accent: "border-cyan-400/50 bg-cyan-500/10",
-    glowClass: "shadow-cyan-950/30",
-    titleClass: "text-cyan-50",
-    priceClass: "text-cyan-300",
-    noteClass: "text-cyan-200/80",
-    chipClass: "border-cyan-400/30 bg-cyan-500/10 text-cyan-100",
-    buttonClass: "bg-cyan-400 text-slate-950 hover:bg-cyan-300",
-  },
-  {
-    id: "connected",
-    name: en.connectedHome,
-    price: en.eur129,
-    note: en.deviceOnboarding,
-    eyebrow: en.mostCompleteHomeSetup,
-    description: en.aStrongerPackageForHomes,
-    features: [
-      en.everythingInStarter,
-      en.prioritySetupReview,
-      en.alertTuningSupport,
-      en.firstYearDashboardOnboarding,
-    ],
-    accent: "border-emerald-400/50 bg-emerald-500/10",
-    glowClass: "shadow-emerald-950/40",
-    titleClass: "text-emerald-50",
-    priceClass: "text-emerald-300",
-    noteClass: "text-emerald-200/80",
-    chipClass: "border-emerald-400/30 bg-emerald-500/10 text-emerald-100",
-    buttonClass: "bg-emerald-400 text-slate-950 hover:bg-emerald-300",
-  },
-  {
-    id: "partner",
-    name: en.propertyPartner,
-    price: en.custom,
-    note: en.multiDeviceQuote,
-    eyebrow: en.forLandlordsAndPropertyTeams,
-    description: en.forLandlordsHotelsAndProperty,
-    features: [
-      en.bulkDevicePricing,
-      en.deploymentPlanning,
-      en.multiSiteRecommendations,
-      en.dedicatedSalesFollowUp,
-    ],
-    accent: "border-amber-400/50 bg-amber-500/10",
-    glowClass: "shadow-amber-950/30",
-    titleClass: "text-amber-50",
-    priceClass: "text-amber-200",
-    noteClass: "text-amber-200/80",
-    chipClass: "border-amber-400/30 bg-amber-500/10 text-amber-100",
-    buttonClass: "bg-amber-300 text-slate-950 hover:bg-amber-200",
-  },
-] as const;
+const aquaShopUrl = new URL("shop/", PRODUCT_URLS.aqua).href;
+const aquaAppUrl = new URL("#app", PRODUCT_URLS.aqua).href;
+const aquaSupportEmail = "contact@hopstecaqua.fr";
 
 const highlightCardsSource = [
   {
@@ -142,25 +78,6 @@ const includedFeaturesSource = [
   en.supportForPropertyScaleDeployments,
 ];
 
-const appStoreBadgesSource = [
-  {
-    id: "apple",
-    name: en.appStore,
-    href: import.meta.env.VITE_HOPSTEC_AQUA_APP_STORE_URL || "",
-    status: en.comingSoonForIphoneAnd,
-    imageSrc: "https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg",
-    imageAlt: en.downloadOnTheAppStore,
-  },
-  {
-    id: "google",
-    name: en.googlePlay,
-    href: import.meta.env.VITE_HOPSTEC_AQUA_GOOGLE_PLAY_URL || "",
-    status: en.comingSoonForAndroid,
-    imageSrc: "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png",
-    imageAlt: en.getItOnGooglePlay,
-  },
-] as const;
-
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0 },
@@ -170,12 +87,9 @@ type AquaCapture = (typeof aquaScreens)[keyof typeof aquaScreens];
 
 const HopstecAquaPage = () => {
   const { t } = usePublicLocale();
-  const plans = useLocalizedCopy(plansSource);
   const highlightCards = useLocalizedCopy(highlightCardsSource);
   const steps = useLocalizedCopy(stepsSource);
   const includedFeatures = useLocalizedCopy(includedFeaturesSource);
-  const appStoreBadges = useLocalizedCopy(appStoreBadgesSource);
-  const [selectedPlan, setSelectedPlan] = useState<(typeof plans)[number]["id"]>("connected");
   const [previewImage, setPreviewImage] = useState<AquaCapture | null>(null);
   const previewTrigger = useRef<HTMLButtonElement | null>(null);
   const [formData, setFormData] = useState({
@@ -188,8 +102,6 @@ const HopstecAquaPage = () => {
     message: "",
   });
 
-  const activePlan = plans.find((plan) => plan.id === selectedPlan) ?? plans[1];
-
   function openPreview(screen: AquaCapture, trigger: HTMLButtonElement) {
     previewTrigger.current = trigger;
     setPreviewImage(screen);
@@ -197,7 +109,7 @@ const HopstecAquaPage = () => {
 
   const contactMutation = trpc.contact.submit.useMutation({
     onSuccess: () => {
-      toast.success(t("hopstecAquaOrderRequestSent"));
+      toast.success(t("aquaEnquirySent"));
       setFormData({
         name: "",
         email: "",
@@ -212,15 +124,6 @@ const HopstecAquaPage = () => {
       toast.error(error.message || t("failedToSendYourRequest"));
     },
   });
-
-  const scrollToOrder = () => {
-    document.getElementById("order")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const handlePlanSelect = (planId: (typeof plans)[number]["id"]) => {
-    setSelectedPlan(planId);
-    window.setTimeout(scrollToOrder, 50);
-  };
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target;
@@ -241,9 +144,8 @@ const HopstecAquaPage = () => {
       email: formData.email,
       phone: formData.phone,
       company: formData.company,
-      subject: `Hopstec Aqua order request - ${activePlan.name}`,
+      subject: "Hopstec Aqua deployment enquiry",
       message: [
-        `Selected plan: ${activePlan.name}`,
         `Requested quantity: ${safeQuantity}`,
         `Installation address: ${formData.address || "Not provided"}`,
         "",
@@ -284,7 +186,8 @@ const HopstecAquaPage = () => {
               >{t("hopstecAquaHelpsHomeownersAnd")}</motion.p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Button size="lg" className="w-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 sm:w-auto" onClick={scrollToOrder}>{t("reserveYourDevice")}<ShoppingCart className="h-4 w-4" />
+                <Button asChild size="lg" className="w-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 sm:w-auto">
+                  <a href={aquaShopUrl}>{t("aquaCheckAvailability")}<ShoppingCart className="h-4 w-4" aria-hidden="true" /></a>
                 </Button>
                 <Button
                   size="lg"
@@ -292,7 +195,7 @@ const HopstecAquaPage = () => {
                   className="w-full border-cyan-400/40 text-cyan-100 hover:bg-cyan-400/10 sm:w-auto"
                   asChild
                 >
-                  <a href="#pricing">{t("explorePackages")}</a>
+                  <a href="#order">{t("aquaDeploymentEnquiries")}</a>
                 </Button>
                 <Button
                   size="lg"
@@ -308,15 +211,15 @@ const HopstecAquaPage = () => {
               <div className="mt-8 flex gap-3 overflow-x-auto pb-2 pr-4 text-sm text-slate-300 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 <a href="#features" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">{t("features")}</a>
                 <a href="#how-it-works" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">{t("howItWorks")}</a>
-                <a href="#pricing" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">{t("pricing")}</a>
-                <a href="#order" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">{t("orderForm")}</a>
+                <a href="#pricing" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">{t("aquaAvailability")}</a>
+                <a href="#order" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">{t("aquaDeploymentEnquiries")}</a>
               </div>
 
               <div className="mt-8 grid gap-3 sm:mt-10 sm:gap-4 sm:grid-cols-3">
                 <Card className="border-cyan-500/20 bg-slate-950/70">
                   <CardContent className="p-5">
-                    <div className="text-2xl font-bold text-cyan-300">{t("text1Sec")}</div>
-                    <p className="mt-2 text-sm text-slate-400">{t("fastResponseOnceAbnormalWater")}</p>
+                    <div className="text-2xl font-bold text-cyan-300">{t("aquaAutomatic")}</div>
+                    <p className="mt-2 text-sm text-slate-400">{t("aquaAutomaticDetail")}</p>
                   </CardContent>
                 </Card>
                 <Card className="border-cyan-500/20 bg-slate-950/70">
@@ -510,121 +413,44 @@ const HopstecAquaPage = () => {
         </div>
       </section>
 
-      <section className="bg-slate-950 py-16 sm:py-20">
+      <section className="bg-slate-950 py-16 sm:py-20" aria-labelledby="aqua-app">
         <div className="container mx-auto px-4">
-          <div className="grid gap-6 rounded-[2rem] border border-cyan-500/20 bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.12),transparent_45%),linear-gradient(180deg,rgba(15,23,42,0.96),rgba(2,6,23,0.98))] p-5 sm:gap-8 sm:p-8 shadow-2xl shadow-cyan-950/20 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div className="grid gap-6 rounded-[2rem] border border-cyan-500/20 bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.12),transparent_45%),linear-gradient(180deg,rgba(15,23,42,0.96),rgba(2,6,23,0.98))] p-5 shadow-2xl shadow-cyan-950/20 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="max-w-2xl">
-              <Badge className="border-cyan-400/30 bg-cyan-500/10 text-cyan-200">{t("hopstecAquaApp")}</Badge>
-              <h2 className="mt-4 bg-gradient-to-r from-white via-cyan-100 to-cyan-300 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">{t("theHopstecAquaAppIs")}</h2>
-              <p className="mt-4 text-lg leading-8 text-slate-400">{t("theHopstecAquaMobileExperience")}</p>
+              <h2 id="aqua-app" className="text-3xl font-bold text-cyan-50 md:text-4xl">{t("aquaAppIncluded")}</h2>
+              <p className="mt-4 text-lg leading-8 text-slate-400">{t("aquaAppIncludedDetail")}</p>
             </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {appStoreBadges.map((store) => {
-                const isReady = Boolean(store.href);
-
-                return (
-                  <a
-                    key={store.id}
-                    href={isReady ? store.href : undefined}
-                    target={isReady ? "_blank" : undefined}
-                    rel={isReady ? "noopener noreferrer" : undefined}
-                    aria-disabled={!isReady}
-                    className={`group block rounded-[1.5rem] border border-slate-800 bg-slate-950/80 p-4 transition ${
-                      isReady
-                        ? "hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-slate-900"
-                        : "cursor-default opacity-90"
-                    }`}
-                    onClick={(event) => {
-                      if (!isReady) {
-                        event.preventDefault();
-                      }
-                    }}
-                  >
-                    <div className="rounded-2xl bg-black p-3">
-                      <img
-                        src={store.imageSrc}
-                        alt={store.imageAlt}
-                        className={`h-14 w-auto ${store.id === "google" ? "rounded-xl" : ""}`}
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="mt-4 flex items-center justify-between gap-4">
-                      <div>
-                        <p className="text-sm font-semibold text-cyan-50">{store.name}</p>
-                        <p className="text-xs text-slate-500">{store.status}</p>
-                      </div>
-                      <span className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-200">
-                        {isReady ? t("live") : t("soon")}
-                      </span>
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
+            <Button asChild variant="outline" className="w-fit border-cyan-400/40 text-cyan-100 hover:bg-cyan-400/10">
+              <a href={aquaAppUrl}>{t("aquaAppAvailability")}<ArrowRight size={16} aria-hidden="true" /></a>
+            </Button>
           </div>
         </div>
       </section>
 
       <section id="pricing" className="scroll-mt-28 bg-slate-950 py-16 sm:py-20">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <Badge className="border-amber-400/30 bg-amber-500/10 text-amber-200">{t("packages")}</Badge>
-              <h2 className="mt-4 bg-gradient-to-r from-amber-100 via-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">{t("chooseTheDevicePackageThat")}</h2>
-            </div>
-            <p className="max-w-lg text-sm leading-7 text-slate-400">{t("startWithTheDevicePackage")}</p>
-          </div>
-
-          <div className="mt-8 grid gap-5 xl:grid-cols-3 sm:mt-10 sm:gap-6">
-            {plans.map((plan) => {
-              const isSelected = plan.id === selectedPlan;
-
-              return (
-                <Card
-                  key={plan.id}
-                  className={`relative overflow-hidden border-slate-800 bg-slate-900/70 shadow-xl transition hover:-translate-y-1 ${plan.glowClass} ${isSelected ? plan.accent : ""}`}
-                >
-                  <div className={`absolute inset-x-0 top-0 h-1 ${plan.id === "starter" ? "bg-cyan-300/90" : plan.id === "connected" ? "bg-emerald-300/90" : "bg-amber-300/90"}`} />
-                  <CardContent className="p-5 sm:p-7">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <p className={`text-sm uppercase tracking-[0.24em] ${plan.noteClass}`}>{plan.note}</p>
-                        <h3 className={`mt-3 text-2xl font-bold ${plan.titleClass}`}>{plan.name}</h3>
-                        <p className="mt-2 text-xs uppercase tracking-[0.18em] text-slate-500">{plan.eyebrow}</p>
-                      </div>
-                      <div className="flex flex-col items-end gap-2">
-                        {plan.id === "connected" ? (
-                          <Badge className="border-emerald-400/30 bg-emerald-500/10 text-emerald-100">{t("recommended")}</Badge>
-                        ) : null}
-                        {isSelected ? (
-                          <Badge className={plan.chipClass}>{t("selected")}</Badge>
-                        ) : null}
-                      </div>
-                    </div>
-
-                    <div className={`mt-6 text-4xl font-black ${plan.priceClass}`}>{plan.price}</div>
-                    <p className="mt-3 text-sm leading-7 text-slate-400">{plan.description}</p>
-
-                    <div className="mt-6 space-y-3">
-                      {plan.features.map((feature) => (
-                        <div key={feature} className="flex items-start gap-3">
-                          <CheckCircle2 className="mt-0.5 h-5 w-5 text-cyan-300" />
-                          <span className="text-sm text-slate-200">{feature}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <Button
-                      className={`mt-8 w-full ${plan.buttonClass}`}
-                      onClick={() => handlePlanSelect(plan.id)}
-                    >{t("choose")}{plan.name}
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
-                  </CardContent>
-                </Card>
-              );
-            })}
+          <h2 className="text-3xl font-bold text-cyan-50 md:text-4xl">{t("aquaAvailability")}</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <Card className="border-slate-800 bg-slate-900/70">
+              <CardContent className="p-6 sm:p-7">
+                <ShoppingCart size={23} className="text-cyan-300" aria-hidden="true" />
+                <h3 className="mt-4 text-xl font-semibold text-cyan-50">{t("aquaOfficialShop")}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-400">{t("aquaOfficialShopDetail")}</p>
+                <Button asChild variant="outline" className="mt-5 border-cyan-400/40 text-cyan-100 hover:bg-cyan-400/10">
+                  <a href={aquaShopUrl}>{t("aquaCheckAvailability")}<ArrowRight size={16} aria-hidden="true" /></a>
+                </Button>
+              </CardContent>
+            </Card>
+            <Card className="border-slate-800 bg-slate-900/70">
+              <CardContent className="p-6 sm:p-7">
+                <Mail size={23} className="text-cyan-300" aria-hidden="true" />
+                <h3 className="mt-4 text-xl font-semibold text-cyan-50">{t("aquaProductSupport")}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-400">{t("aquaProductSupportDetail")}</p>
+                <a className="mt-5 inline-block text-sm font-medium text-cyan-300 hover:text-cyan-100" href={`mailto:${aquaSupportEmail}`}>
+                  {aquaSupportEmail}
+                </a>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -633,45 +459,8 @@ const HopstecAquaPage = () => {
         <div className="container mx-auto px-4">
           <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr]">
             <div className="space-y-6">
-              <Badge className="border-cyan-400/30 bg-cyan-500/10 text-cyan-200">{t("orderRequest")}</Badge>
-              <h2 className="bg-gradient-to-r from-white via-cyan-100 to-sky-300 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">{t("tellUsWhatYouNeed")}</h2>
-              <p className="text-lg leading-8 text-slate-400">{t("shareAFewDetailsAnd")}</p>
-
-              <Card className="border-slate-800 bg-slate-900/70">
-                <CardContent className="p-6">
-                  <p className="text-sm uppercase tracking-[0.22em] text-slate-500">{t("currentSelection")}</p>
-                  <div className="mt-4 flex items-center gap-3">
-                    <Droplets className="h-6 w-6 text-cyan-300" />
-                    <div>
-                      <div className="text-xl font-semibold text-cyan-50">{activePlan.name}</div>
-                      <div className="text-sm text-slate-400">{activePlan.price}</div>
-                    </div>
-                  </div>
-                  <div className="mt-5 space-y-3">
-                    {activePlan.features.map((feature) => (
-                      <div key={feature} className="flex items-start gap-3 text-sm text-slate-300">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 text-cyan-300" />
-                        <span>{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Card className="border-slate-800 bg-slate-900/70">
-                  <CardContent className="p-5">
-                    <Clock3 className="h-5 w-5 text-cyan-300" />
-                    <p className="mt-3 text-sm text-slate-300">{t("fastFollowUpForQuotes")}</p>
-                  </CardContent>
-                </Card>
-                <Card className="border-slate-800 bg-slate-900/70">
-                  <CardContent className="p-5">
-                    <ShieldCheck className="h-5 w-5 text-cyan-300" />
-                    <p className="mt-3 text-sm text-slate-300">{t("aCalmerPathToLeak")}</p>
-                  </CardContent>
-                </Card>
-              </div>
+              <h2 className="bg-gradient-to-r from-white via-cyan-100 to-sky-300 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">{t("aquaDeploymentTitle")}</h2>
+              <p className="text-lg leading-8 text-slate-400">{t("aquaDeploymentDetail")}</p>
             </div>
 
             <Card className="border-slate-800 bg-slate-900/80">
@@ -759,16 +548,6 @@ const HopstecAquaPage = () => {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4">
-                    <div className="flex items-center gap-3">
-                      <Smartphone className="h-5 w-5 text-cyan-300" />
-                      <div>
-                        <p className="font-medium text-cyan-50">{t("selectedPackage")}</p>
-                        <p className="text-sm text-slate-300">{activePlan.name}</p>
-                      </div>
-                    </div>
-                  </div>
-
                   <div className="space-y-2">
                     <Label htmlFor="message" className="text-white">{t("notes")}</Label>
                     <Textarea
@@ -787,14 +566,10 @@ const HopstecAquaPage = () => {
                     className="w-full bg-cyan-400 text-slate-950 hover:bg-cyan-300"
                     disabled={contactMutation.isPending}
                   >
-                    {contactMutation.isPending ? t("sendingOrderRequest") : t("sendHopstecAquaOrderRequest")}
+                    {contactMutation.isPending ? t("aquaSendingEnquiry") : t("aquaSendEnquiry")}
                     <ArrowRight className="h-4 w-4" />
                   </Button>
 
-                  <p className="text-center text-sm text-slate-500">{t("needACustomRolloutUse")}{" "}
-                    <PublicLink href="/contact" className="text-cyan-300 hover:text-cyan-200">{t("contactPage")}</PublicLink>
-                    .
-                  </p>
                 </form>
               </CardContent>
             </Card>

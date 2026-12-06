@@ -24,6 +24,8 @@ PAIRS = (
     ("/hopstec-aqua", "/fr/hopstec-aqua", "Hopstec Aqua", "Hopstec Aqua"),
     ("/privacy", "/fr/confidentialite", "Privacy Policy", "Politique de confidentialité"),
     ("/terms", "/fr/conditions", "Terms of use", "Conditions d’utilisation"),
+    ("/case-studies/talaria", "/fr/etudes-de-cas/talaria", "Shipment operations", "Suivi des expéditions"),
+    ("/case-studies/prestige-hopsvoir", "/fr/etudes-de-cas/prestige-hopsvoir", "Car wash bookings", "Réservation des lavages"),
 )
 DISCLAIMER = {
     "en": "20Hecto is a wellness and nutrition companion. It is not a medical device and does not provide medical advice, diagnosis, or treatment. Content and AI insights are for general informational purposes only and are not intended to diagnose, treat, cure, or prevent any disease. Always consult a qualified healthcare professional for medical advice, diagnosis, or treatment.",
@@ -56,6 +58,7 @@ class Page(HTMLParser):
         self.meta = {}
         self.title = ""
         self.schema = []
+        self.links = set()
         self.h1_count = 0
         self.blocks = []
         self.paragraphs = []
@@ -73,6 +76,8 @@ class Page(HTMLParser):
             self.main = True
         if tag == "h1":
             self.h1_count += 1
+        if tag == "a" and attrs.get("href"):
+            self.links.add(attrs["href"])
         if tag == "meta":
             self.meta[attrs.get("name") or attrs.get("property")] = attrs.get("content")
         if tag == "link" and attrs.get("rel") == "canonical":
@@ -175,6 +180,9 @@ def main():
         if path in {"/", "/fr"}:
             check(("SoftwareApplication", SOFTWARE) in nodes, path, "missing 20Hecto SoftwareApplication ID")
             check(DISCLAIMER[locale] in page.paragraphs, path, "exact 20Hecto disclaimer missing")
+            case_prefix = "/fr/etudes-de-cas" if locale == "fr" else "/case-studies"
+            for case in ("talaria", "prestige-hopsvoir"):
+                check(f"{case_prefix}/{case}" in page.links, path, f"missing link to {case} case study")
         else:
             kind = "ContactPage" if path.endswith("/contact") else "WebPage"
             check((kind, url + "#webpage") in nodes, path, f"missing {kind} ID")
@@ -182,6 +190,11 @@ def main():
             check(not ("20hecto" in block.casefold() and re.search(r"\b(?:precision|patients?|clinical)\b", block, re.I)),
                   path, f"outdated 20Hecto wording in {block[:120]!r}")
         check(not re.search(rb"aqua\s*pulse|\bAP-100\b", content, re.I), path, "legacy water product branding")
+        if path.endswith("/hopstec-aqua"):
+            for href in ("https://hopstecaqua.fr/shop/", "https://hopstecaqua.fr/#app", "mailto:contact@hopstecaqua.fr"):
+                check(href in page.links, path, f"missing official product link {href}")
+            check(not re.search(rb"\bEUR(?:89|129)\b|(?:89|129)\s*(?:&nbsp;|\xc2\xa0)?\xe2\x82\xac", content),
+                  path, "obsolete fixed package price")
 
     for en, fr, en_text, fr_text in PAIRS:
         if en not in pages or fr not in pages:
