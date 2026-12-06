@@ -1,5 +1,8 @@
-import { useState } from "react";
-import { Link } from "wouter";
+import { PRODUCT_URLS } from "@/content/public-seo";
+import { en } from "@/content/messages.en";
+import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
+import { useRef, useState } from "react";
+import { PublicLink } from "@/content/i18n";
 import {
   ArrowRight,
   Bell,
@@ -20,26 +23,27 @@ import PageLayout from "../components/PageLayout";
 import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
 import { Card, CardContent } from "../components/ui/card";
-import { Dialog, DialogContent } from "../components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../components/ui/dialog";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 import { Textarea } from "../components/ui/textarea";
 import { trpc } from "../lib/trpc";
+import { AquaScreen, aquaScreens } from "../components/enterprise/AquaScreen";
 import ResponsiveShowcaseImage from "../components/ResponsiveShowcaseImage";
 
-const plans = [
+const plansSource = [
   {
     id: "starter",
-    name: "Starter Protection",
-    price: "EUR89",
-    note: "Device pre-order",
-    eyebrow: "For single-home protection",
-    description: "Best for early customers who want the AquaPulse device reserved first.",
+    name: en.starterProtection,
+    price: en.eur89,
+    note: en.devicePreOrder,
+    eyebrow: en.forSingleHomeProtection,
+    description: en.bestForEarlyCustomersWho,
     features: [
-      "1 AquaPulse AP-100 device",
-      "Leak detection and auto shutoff",
-      "Mobile app access",
-      "Installation guidance",
+      en.text1HopstecAquaHa100,
+      en.leakDetectionAndAutoShutoff,
+      en.mobileAppAccess,
+      en.installationGuidance,
     ],
     accent: "border-cyan-400/50 bg-cyan-500/10",
     glowClass: "shadow-cyan-950/30",
@@ -51,16 +55,16 @@ const plans = [
   },
   {
     id: "connected",
-    name: "Connected Home",
-    price: "EUR129",
-    note: "Device + onboarding",
-    eyebrow: "Most complete home setup",
-    description: "A stronger package for homes that want setup support and alerts ready on day one.",
+    name: en.connectedHome,
+    price: en.eur129,
+    note: en.deviceOnboarding,
+    eyebrow: en.mostCompleteHomeSetup,
+    description: en.aStrongerPackageForHomes,
     features: [
-      "Everything in Starter",
-      "Priority setup review",
-      "Alert tuning support",
-      "First-year dashboard onboarding",
+      en.everythingInStarter,
+      en.prioritySetupReview,
+      en.alertTuningSupport,
+      en.firstYearDashboardOnboarding,
     ],
     accent: "border-emerald-400/50 bg-emerald-500/10",
     glowClass: "shadow-emerald-950/40",
@@ -72,16 +76,16 @@ const plans = [
   },
   {
     id: "partner",
-    name: "Property Partner",
-    price: "Custom",
-    note: "Multi-device quote",
-    eyebrow: "For landlords and property teams",
-    description: "For landlords, hotels, and property teams who need multiple devices and rollout planning.",
+    name: en.propertyPartner,
+    price: en.custom,
+    note: en.multiDeviceQuote,
+    eyebrow: en.forLandlordsAndPropertyTeams,
+    description: en.forLandlordsHotelsAndProperty,
     features: [
-      "Bulk device pricing",
-      "Deployment planning",
-      "Multi-site recommendations",
-      "Dedicated sales follow-up",
+      en.bulkDevicePricing,
+      en.deploymentPlanning,
+      en.multiSiteRecommendations,
+      en.dedicatedSalesFollowUp,
     ],
     accent: "border-amber-400/50 bg-amber-500/10",
     glowClass: "shadow-amber-950/30",
@@ -93,67 +97,67 @@ const plans = [
   },
 ] as const;
 
-const highlightCards = [
+const highlightCardsSource = [
   {
-    title: "Leak protection in real time",
-    description: "Monitor water flow in real time and trigger shutoff before damage spreads.",
+    title: en.leakProtectionInRealTime,
+    description: en.monitorWaterFlowInReal,
     icon: ShieldCheck,
   },
   {
-    title: "Clarity from your phone",
-    description: "Give customers a simple dashboard to check activity, history, and alerts.",
+    title: en.clarityFromYourPhone,
+    description: en.giveCustomersASimpleDashboard,
     icon: Smartphone,
   },
   {
-    title: "Ready for homes and properties",
-    description: "From one apartment to multi-unit rollout, AquaPulse scales with the need.",
+    title: en.readyForHomesAndProperties,
+    description: en.fromOneApartmentToMulti,
     icon: Home,
   },
 ];
 
-const steps = [
+const stepsSource = [
   {
-    title: "Install on the water line",
-    description: "AquaPulse connects to the incoming supply and starts reading flow immediately.",
+    title: en.installOnTheWaterLine,
+    description: en.hopstecAquaConnectsToThe,
     icon: Wrench,
   },
   {
-    title: "Detect unusual behavior",
-    description: "The system watches for spikes, continuous flow, and signs of a hidden leak.",
+    title: en.detectUnusualBehavior,
+    description: en.theSystemWatchesForSpikes,
     icon: Gauge,
   },
   {
-    title: "Alert and act",
-    description: "Customers receive notifications, and AquaPulse can shut off water automatically when needed.",
+    title: en.alertAndAct,
+    description: en.customersReceiveNotificationsAndHopstec,
     icon: Bell,
   },
 ];
 
-const includedFeatures = [
-  "Real-time flow monitoring",
-  "Instant leak alerts",
-  "Automatic shutoff response",
-  "Mobile dashboard access",
-  "Usage analytics for households",
-  "Support for property-scale deployments",
+const includedFeaturesSource = [
+  en.realTimeFlowMonitoring,
+  en.instantLeakAlerts,
+  en.automaticShutoffResponse,
+  en.mobileDashboardAccess,
+  en.usageAnalyticsForHouseholds,
+  en.supportForPropertyScaleDeployments,
 ];
 
-const appStoreBadges = [
+const appStoreBadgesSource = [
   {
     id: "apple",
-    name: "App Store",
-    href: import.meta.env.VITE_AQUAPULSE_APP_STORE_URL || "",
-    status: "Coming soon for iPhone and iPad",
+    name: en.appStore,
+    href: import.meta.env.VITE_HOPSTEC_AQUA_APP_STORE_URL || "",
+    status: en.comingSoonForIphoneAnd,
     imageSrc: "https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg",
-    imageAlt: "Download on the App Store",
+    imageAlt: en.downloadOnTheAppStore,
   },
   {
     id: "google",
-    name: "Google Play",
-    href: import.meta.env.VITE_AQUAPULSE_GOOGLE_PLAY_URL || "",
-    status: "Coming soon for Android",
+    name: en.googlePlay,
+    href: import.meta.env.VITE_HOPSTEC_AQUA_GOOGLE_PLAY_URL || "",
+    status: en.comingSoonForAndroid,
     imageSrc: "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png",
-    imageAlt: "Get it on Google Play",
+    imageAlt: en.getItOnGooglePlay,
   },
 ] as const;
 
@@ -162,9 +166,18 @@ const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
-const AquaPulsePage = () => {
+type AquaCapture = (typeof aquaScreens)[keyof typeof aquaScreens];
+
+const HopstecAquaPage = () => {
+  const { t } = usePublicLocale();
+  const plans = useLocalizedCopy(plansSource);
+  const highlightCards = useLocalizedCopy(highlightCardsSource);
+  const steps = useLocalizedCopy(stepsSource);
+  const includedFeatures = useLocalizedCopy(includedFeaturesSource);
+  const appStoreBadges = useLocalizedCopy(appStoreBadgesSource);
   const [selectedPlan, setSelectedPlan] = useState<(typeof plans)[number]["id"]>("connected");
-  const [previewImage, setPreviewImage] = useState<{ src: string; alt: string } | null>(null);
+  const [previewImage, setPreviewImage] = useState<AquaCapture | null>(null);
+  const previewTrigger = useRef<HTMLButtonElement | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -177,9 +190,14 @@ const AquaPulsePage = () => {
 
   const activePlan = plans.find((plan) => plan.id === selectedPlan) ?? plans[1];
 
+  function openPreview(screen: AquaCapture, trigger: HTMLButtonElement) {
+    previewTrigger.current = trigger;
+    setPreviewImage(screen);
+  }
+
   const contactMutation = trpc.contact.submit.useMutation({
     onSuccess: () => {
-      toast.success("AquaPulse order request sent successfully.");
+      toast.success(t("hopstecAquaOrderRequestSent"));
       setFormData({
         name: "",
         email: "",
@@ -191,7 +209,7 @@ const AquaPulsePage = () => {
       });
     },
     onError: (error) => {
-      toast.error(error.message || "Failed to send your request. Please try again.");
+      toast.error(error.message || t("failedToSendYourRequest"));
     },
   });
 
@@ -223,7 +241,7 @@ const AquaPulsePage = () => {
       email: formData.email,
       phone: formData.phone,
       company: formData.company,
-      subject: `AquaPulse order request - ${activePlan.name}`,
+      subject: `Hopstec Aqua order request - ${activePlan.name}`,
       message: [
         `Selected plan: ${activePlan.name}`,
         `Requested quantity: ${safeQuantity}`,
@@ -253,28 +271,20 @@ const AquaPulsePage = () => {
               variants={fadeUp}
               transition={{ duration: 0.7, ease: "easeOut" }}
             >
-              <Badge className="mb-5 border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-cyan-200 sm:px-4">
-                AquaPulse AP-100 | Smart water protection
-              </Badge>
+              <Badge className="mb-5 border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-cyan-200 sm:px-4">{t("hopstecAquaHa100Smart")}</Badge>
               <motion.h1
                 className="max-w-3xl bg-gradient-to-r from-white via-cyan-100 to-sky-300 bg-clip-text text-4xl font-black tracking-tight text-transparent sm:text-5xl md:text-6xl"
                 variants={fadeUp}
                 transition={{ delay: 0.12, duration: 0.7 }}
-              >
-                Protect your home with intelligent water monitoring that feels simple from day one.
-              </motion.h1>
+              >{t("protectYourHomeWithIntelligent")}</motion.h1>
               <motion.p
                 className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:mt-6 sm:text-lg sm:leading-8"
                 variants={fadeUp}
                 transition={{ delay: 0.2, duration: 0.7 }}
-              >
-                AquaPulse helps homeowners and property teams detect leaks early, stay informed in real time, and move forward with confidence before small issues become expensive damage.
-              </motion.p>
+              >{t("hopstecAquaHelpsHomeownersAnd")}</motion.p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Button size="lg" className="w-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 sm:w-auto" onClick={scrollToOrder}>
-                  Reserve Your Device
-                  <ShoppingCart className="h-4 w-4" />
+                <Button size="lg" className="w-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 sm:w-auto" onClick={scrollToOrder}>{t("reserveYourDevice")}<ShoppingCart className="h-4 w-4" />
                 </Button>
                 <Button
                   size="lg"
@@ -282,7 +292,7 @@ const AquaPulsePage = () => {
                   className="w-full border-cyan-400/40 text-cyan-100 hover:bg-cyan-400/10 sm:w-auto"
                   asChild
                 >
-                  <a href="#pricing">Explore Packages</a>
+                  <a href="#pricing">{t("explorePackages")}</a>
                 </Button>
                 <Button
                   size="lg"
@@ -290,42 +300,35 @@ const AquaPulsePage = () => {
                   className="w-full text-slate-200 hover:bg-white/5 hover:text-white sm:w-auto"
                   asChild
                 >
-                  <Link href="/#case-studies">See case study on our site</Link>
+                  <PublicLink href="/#case-studies">{t("seeCaseStudyOnOur")}</PublicLink>
                 </Button>
+                <Button asChild variant="outline"><a href={PRODUCT_URLS.aqua}>{t("hopstecAquaProductWebsite")}</a></Button>
               </div>
 
               <div className="mt-8 flex gap-3 overflow-x-auto pb-2 pr-4 text-sm text-slate-300 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <a href="#features" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">
-                  Features
-                </a>
-                <a href="#how-it-works" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">
-                  How it works
-                </a>
-                <a href="#pricing" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">
-                  Pricing
-                </a>
-                <a href="#order" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">
-                  Order form
-                </a>
+                <a href="#features" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">{t("features")}</a>
+                <a href="#how-it-works" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">{t("howItWorks")}</a>
+                <a href="#pricing" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">{t("pricing")}</a>
+                <a href="#order" className="shrink-0 rounded-full border border-slate-700 bg-slate-900/60 px-4 py-2 transition hover:border-cyan-400/50 hover:text-white">{t("orderForm")}</a>
               </div>
 
               <div className="mt-8 grid gap-3 sm:mt-10 sm:gap-4 sm:grid-cols-3">
                 <Card className="border-cyan-500/20 bg-slate-950/70">
                   <CardContent className="p-5">
-                    <div className="text-2xl font-bold text-cyan-300">&lt; 1 sec</div>
-                    <p className="mt-2 text-sm text-slate-400">Fast response once abnormal water flow is detected.</p>
+                    <div className="text-2xl font-bold text-cyan-300">{t("text1Sec")}</div>
+                    <p className="mt-2 text-sm text-slate-400">{t("fastResponseOnceAbnormalWater")}</p>
                   </CardContent>
                 </Card>
                 <Card className="border-cyan-500/20 bg-slate-950/70">
                   <CardContent className="p-5">
                     <div className="text-2xl font-bold text-cyan-300">24/7</div>
-                    <p className="mt-2 text-sm text-slate-400">Continuous monitoring for homes, rentals, and managed properties.</p>
+                    <p className="mt-2 text-sm text-slate-400">{t("continuousMonitoringForHomesRentals")}</p>
                   </CardContent>
                 </Card>
                 <Card className="border-cyan-500/20 bg-slate-950/70">
                   <CardContent className="p-5">
-                    <div className="text-2xl font-bold text-cyan-300">Mobile-first</div>
-                    <p className="mt-2 text-sm text-slate-400">Customers can review alerts and water activity from their phone.</p>
+                    <div className="text-2xl font-bold text-cyan-300">{t("mobileFirst")}</div>
+                    <p className="mt-2 text-sm text-slate-400">{t("customersCanReviewAlertsAnd")}</p>
                   </CardContent>
                 </Card>
               </div>
@@ -345,83 +348,43 @@ const AquaPulsePage = () => {
                   <CardContent className="p-3">
                     <button
                       type="button"
-                      onClick={() =>
-                        setPreviewImage({
-                          src: "/showcase/AquaDevices.png",
-                          alt: "AquaPulse device dashboard preview",
-                        })
-                      }
-                      className="group relative block w-full"
+                      className="group aqua-preview"
+                      aria-haspopup="dialog"
+                      onClick={event => openPreview(aquaScreens.dashboard, event.currentTarget)}
                     >
-                      <ResponsiveShowcaseImage
-                        src="/showcase/AquaDevices.png"
-                        alt="AquaPulse device dashboard preview"
-                        className="h-full w-full rounded-xl object-cover"
-                        sizes="(max-width: 640px) 92vw, (max-width: 1200px) 40vw, 560px"
-                        fetchPriority="high"
-                      />
+                      <AquaScreen screen={aquaScreens.dashboard} sizes="204px" eager />
                       <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition group-hover:bg-black/75">
-                        Tap to expand
+                        {t("tapToExpand")}
                       </span>
                     </button>
                   </CardContent>
                 </Card>
               </motion.div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.34, duration: 0.65 }}>
-                  <Card className="overflow-hidden border-slate-700 bg-slate-950/70">
-                    <CardContent className="p-3">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setPreviewImage({
-                            src: "/showcase/AquaDashboard.png",
-                            alt: "AquaPulse dashboard",
-                          })
-                        }
-                        className="group relative block w-full"
-                      >
-                        <ResponsiveShowcaseImage
-                          src="/showcase/AquaDashboard.png"
-                          alt="AquaPulse dashboard"
-                          className="h-full w-full rounded-xl object-cover"
-                          sizes="(max-width: 640px) 92vw, (max-width: 1200px) 20vw, 280px"
-                          loading="lazy"
-                        />
-                        <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition group-hover:bg-black/75">
-                          Expand
-                        </span>
-                      </button>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-                <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.42, duration: 0.65 }}>
-                  <Card className="overflow-hidden border-slate-700 bg-slate-950/70">
-                    <CardContent className="p-3">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setPreviewImage({
-                            src: "/showcase/AquaMenu.png",
-                            alt: "AquaPulse mobile menu",
-                          })
-                        }
-                        className="group relative block w-full"
-                      >
-                        <ResponsiveShowcaseImage
-                          src="/showcase/AquaMenu.png"
-                          alt="AquaPulse mobile menu"
-                          className="h-full w-full rounded-xl object-cover"
-                          sizes="(max-width: 640px) 92vw, (max-width: 1200px) 20vw, 280px"
-                          loading="lazy"
-                        />
-                        <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition group-hover:bg-black/75">
-                          Expand
-                        </span>
-                      </button>
-                    </CardContent>
-                  </Card>
-                </motion.div>
+                {[aquaScreens.alerts, aquaScreens.menu].map((screen, index) => (
+                  <motion.div
+                    key={screen.src}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.34 + index * 0.08, duration: 0.65 }}
+                  >
+                    <Card className="overflow-hidden border-slate-700 bg-slate-950/70">
+                      <CardContent className="p-3">
+                        <button
+                          type="button"
+                          className="group aqua-preview aqua-preview--thumb"
+                          aria-haspopup="dialog"
+                          onClick={event => openPreview(screen, event.currentTarget)}
+                        >
+                          <AquaScreen screen={screen} sizes="118px" />
+                          <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition group-hover:bg-black/75">
+                            {t("expand")}
+                          </span>
+                        </button>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
               </div>
             </motion.div>
           </div>
@@ -429,20 +392,27 @@ const AquaPulsePage = () => {
       </section>
 
       <Dialog open={Boolean(previewImage)} onOpenChange={(open) => !open && setPreviewImage(null)}>
-        <DialogContent className="max-w-[96vw] border-slate-800 bg-slate-950 p-3 sm:p-5 text-white">
+        <DialogContent
+          className="max-w-[96vw] border-slate-800 bg-slate-950 p-3 sm:p-5 text-white"
+          onCloseAutoFocus={event => {
+            event.preventDefault();
+            previewTrigger.current?.focus();
+          }}
+        >
           <div className="flex items-center justify-between gap-3 px-1 pb-2">
             <div>
-              <p className="text-sm font-semibold text-white">AquaPulse preview</p>
-              <p className="text-xs text-slate-400">Expanded mobile-friendly view</p>
+              <DialogTitle className="text-sm font-semibold text-white">{t("hopstecAquaPreview")}</DialogTitle>
+              <DialogDescription className="text-xs text-slate-400">{t("expandedMobileFriendlyView")}</DialogDescription>
             </div>
             <Expand className="h-4 w-4 text-slate-400" />
           </div>
-          <div className="flex min-h-[72vh] items-center justify-center overflow-hidden rounded-xl bg-black">
+          <div className="flex items-center justify-center overflow-hidden rounded-xl bg-slate-900 p-3">
             {previewImage ? (
-              <img
+              <ResponsiveShowcaseImage
                 src={previewImage.src}
-                alt={previewImage.alt}
-                className="max-h-[80vh] w-full object-contain"
+                alt={t(previewImage.alt)}
+                className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
+                sizes="(max-width: 640px) 85vw, 36vw"
               />
             ) : null}
           </div>
@@ -459,11 +429,9 @@ const AquaPulsePage = () => {
             variants={fadeUp}
             transition={{ duration: 0.6 }}
           >
-            <Badge className="border-cyan-400/30 bg-cyan-500/10 text-cyan-200">Why AquaPulse</Badge>
-            <h2 className="mt-4 bg-gradient-to-r from-cyan-100 via-white to-sky-300 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">A reassuring experience from first visit to first install.</h2>
-            <p className="mt-4 text-lg text-slate-400">
-              AquaPulse is presented as a calm, premium way to protect homes, reduce water waste, and make installation feel straightforward from the start.
-            </p>
+            <Badge className="border-cyan-400/30 bg-cyan-500/10 text-cyan-200">{t("whyHopstecAqua")}</Badge>
+            <h2 className="mt-4 bg-gradient-to-r from-cyan-100 via-white to-sky-300 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">{t("aReassuringExperienceFromFirst")}</h2>
+            <p className="mt-4 text-lg text-slate-400">{t("hopstecAquaIsPresentedAs")}</p>
           </motion.div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -510,8 +478,8 @@ const AquaPulsePage = () => {
             variants={fadeUp}
             transition={{ duration: 0.6 }}
           >
-            <Badge className="border-emerald-400/30 bg-emerald-500/10 text-emerald-200">How it works</Badge>
-            <h2 className="mt-4 bg-gradient-to-r from-emerald-200 via-cyan-100 to-white bg-clip-text text-3xl font-bold text-transparent md:text-4xl">Simple to install. Reassuring to live with.</h2>
+            <Badge className="border-emerald-400/30 bg-emerald-500/10 text-emerald-200">{t("howItWorks")}</Badge>
+            <h2 className="mt-4 bg-gradient-to-r from-emerald-200 via-cyan-100 to-white bg-clip-text text-3xl font-bold text-transparent md:text-4xl">{t("simpleToInstallReassuringTo")}</h2>
           </motion.div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -546,11 +514,9 @@ const AquaPulsePage = () => {
         <div className="container mx-auto px-4">
           <div className="grid gap-6 rounded-[2rem] border border-cyan-500/20 bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.12),transparent_45%),linear-gradient(180deg,rgba(15,23,42,0.96),rgba(2,6,23,0.98))] p-5 sm:gap-8 sm:p-8 shadow-2xl shadow-cyan-950/20 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="max-w-2xl">
-              <Badge className="border-cyan-400/30 bg-cyan-500/10 text-cyan-200">AquaPulse App</Badge>
-              <h2 className="mt-4 bg-gradient-to-r from-white via-cyan-100 to-cyan-300 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">The AquaPulse app is on the way.</h2>
-              <p className="mt-4 text-lg leading-8 text-slate-400">
-                The AquaPulse mobile experience is being prepared for release. Once available, customers will be able to download the app from the App Store and Google Play to activate devices, monitor status, and manage alerts.
-              </p>
+              <Badge className="border-cyan-400/30 bg-cyan-500/10 text-cyan-200">{t("hopstecAquaApp")}</Badge>
+              <h2 className="mt-4 bg-gradient-to-r from-white via-cyan-100 to-cyan-300 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">{t("theHopstecAquaAppIs")}</h2>
+              <p className="mt-4 text-lg leading-8 text-slate-400">{t("theHopstecAquaMobileExperience")}</p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -589,7 +555,7 @@ const AquaPulsePage = () => {
                         <p className="text-xs text-slate-500">{store.status}</p>
                       </div>
                       <span className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-200">
-                        {isReady ? "Live" : "Soon"}
+                        {isReady ? t("live") : t("soon")}
                       </span>
                     </div>
                   </a>
@@ -604,12 +570,10 @@ const AquaPulsePage = () => {
         <div className="container mx-auto px-4">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <Badge className="border-amber-400/30 bg-amber-500/10 text-amber-200">Packages</Badge>
-              <h2 className="mt-4 bg-gradient-to-r from-amber-100 via-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">Choose the device package that fits your home or property.</h2>
+              <Badge className="border-amber-400/30 bg-amber-500/10 text-amber-200">{t("packages")}</Badge>
+              <h2 className="mt-4 bg-gradient-to-r from-amber-100 via-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">{t("chooseTheDevicePackageThat")}</h2>
             </div>
-            <p className="max-w-lg text-sm leading-7 text-slate-400">
-              Start with the device package that matches the level of support you want. Connected Home remains our recommended option for the smoothest setup experience.
-            </p>
+            <p className="max-w-lg text-sm leading-7 text-slate-400">{t("startWithTheDevicePackage")}</p>
           </div>
 
           <div className="mt-8 grid gap-5 xl:grid-cols-3 sm:mt-10 sm:gap-6">
@@ -631,10 +595,10 @@ const AquaPulsePage = () => {
                       </div>
                       <div className="flex flex-col items-end gap-2">
                         {plan.id === "connected" ? (
-                          <Badge className="border-emerald-400/30 bg-emerald-500/10 text-emerald-100">Recommended</Badge>
+                          <Badge className="border-emerald-400/30 bg-emerald-500/10 text-emerald-100">{t("recommended")}</Badge>
                         ) : null}
                         {isSelected ? (
-                          <Badge className={plan.chipClass}>Selected</Badge>
+                          <Badge className={plan.chipClass}>{t("selected")}</Badge>
                         ) : null}
                       </div>
                     </div>
@@ -654,8 +618,7 @@ const AquaPulsePage = () => {
                     <Button
                       className={`mt-8 w-full ${plan.buttonClass}`}
                       onClick={() => handlePlanSelect(plan.id)}
-                    >
-                      Choose {plan.name}
+                    >{t("choose")}{plan.name}
                       <ArrowRight className="h-4 w-4" />
                     </Button>
                   </CardContent>
@@ -670,15 +633,13 @@ const AquaPulsePage = () => {
         <div className="container mx-auto px-4">
           <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr]">
             <div className="space-y-6">
-              <Badge className="border-cyan-400/30 bg-cyan-500/10 text-cyan-200">Order request</Badge>
-              <h2 className="bg-gradient-to-r from-white via-cyan-100 to-sky-300 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">Tell us what you need and we will help you get started.</h2>
-              <p className="text-lg leading-8 text-slate-400">
-                Share a few details and we will guide you toward the right package, installation flow, and next steps for your property.
-              </p>
+              <Badge className="border-cyan-400/30 bg-cyan-500/10 text-cyan-200">{t("orderRequest")}</Badge>
+              <h2 className="bg-gradient-to-r from-white via-cyan-100 to-sky-300 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">{t("tellUsWhatYouNeed")}</h2>
+              <p className="text-lg leading-8 text-slate-400">{t("shareAFewDetailsAnd")}</p>
 
               <Card className="border-slate-800 bg-slate-900/70">
                 <CardContent className="p-6">
-                  <p className="text-sm uppercase tracking-[0.22em] text-slate-500">Current selection</p>
+                  <p className="text-sm uppercase tracking-[0.22em] text-slate-500">{t("currentSelection")}</p>
                   <div className="mt-4 flex items-center gap-3">
                     <Droplets className="h-6 w-6 text-cyan-300" />
                     <div>
@@ -701,13 +662,13 @@ const AquaPulsePage = () => {
                 <Card className="border-slate-800 bg-slate-900/70">
                   <CardContent className="p-5">
                     <Clock3 className="h-5 w-5 text-cyan-300" />
-                    <p className="mt-3 text-sm text-slate-300">Fast follow-up for quotes, setup questions, and next steps.</p>
+                    <p className="mt-3 text-sm text-slate-300">{t("fastFollowUpForQuotes")}</p>
                   </CardContent>
                 </Card>
                 <Card className="border-slate-800 bg-slate-900/70">
                   <CardContent className="p-5">
                     <ShieldCheck className="h-5 w-5 text-cyan-300" />
-                    <p className="mt-3 text-sm text-slate-300">A calmer path to leak prevention, savings, and peace of mind.</p>
+                    <p className="mt-3 text-sm text-slate-300">{t("aCalmerPathToLeak")}</p>
                   </CardContent>
                 </Card>
               </div>
@@ -718,24 +679,20 @@ const AquaPulsePage = () => {
                 <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="grid gap-6 md:grid-cols-2">
                     <div className="space-y-2">
-                      <Label htmlFor="name" className="text-white">
-                        Full name
-                      </Label>
+                      <Label htmlFor="name" className="text-white">{t("fullName")}</Label>
                       <Input
                         id="name"
                         name="name"
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        placeholder="Customer full name"
+                        placeholder={t("customerFullName")}
                         className="border-slate-700 bg-slate-950 text-white"
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="email" className="text-white">
-                        Email
-                      </Label>
+                      <Label htmlFor="email" className="text-white">{t("email128")}</Label>
                       <Input
                         id="email"
                         name="email"
@@ -743,7 +700,7 @@ const AquaPulsePage = () => {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="customer@email.com"
+                        placeholder={t("customerEmailCom")}
                         className="border-slate-700 bg-slate-950 text-white"
                       />
                     </div>
@@ -751,29 +708,25 @@ const AquaPulsePage = () => {
 
                   <div className="grid gap-6 md:grid-cols-2">
                     <div className="space-y-2">
-                      <Label htmlFor="phone" className="text-white">
-                        Phone
-                      </Label>
+                      <Label htmlFor="phone" className="text-white">{t("phone")}</Label>
                       <Input
                         id="phone"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+33 6 00 00 00 00"
+                        placeholder={t("text336000000")}
                         className="border-slate-700 bg-slate-950 text-white"
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="company" className="text-white">
-                        Company or property name
-                      </Label>
+                      <Label htmlFor="company" className="text-white">{t("companyOrPropertyName")}</Label>
                       <Input
                         id="company"
                         name="company"
                         value={formData.company}
                         onChange={handleChange}
-                        placeholder="Optional"
+                        placeholder={t("optional")}
                         className="border-slate-700 bg-slate-950 text-white"
                       />
                     </div>
@@ -781,9 +734,7 @@ const AquaPulsePage = () => {
 
                   <div className="grid gap-6 md:grid-cols-[0.55fr_1.45fr]">
                     <div className="space-y-2">
-                      <Label htmlFor="quantity" className="text-white">
-                        Quantity
-                      </Label>
+                      <Label htmlFor="quantity" className="text-white">{t("quantity")}</Label>
                       <Input
                         id="quantity"
                         name="quantity"
@@ -796,15 +747,13 @@ const AquaPulsePage = () => {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="address" className="text-white">
-                        Installation address
-                      </Label>
+                      <Label htmlFor="address" className="text-white">{t("installationAddress")}</Label>
                       <Input
                         id="address"
                         name="address"
                         value={formData.address}
                         onChange={handleChange}
-                        placeholder="City, property, or installation location"
+                        placeholder={t("cityPropertyOrInstallationLocation")}
                         className="border-slate-700 bg-slate-950 text-white"
                       />
                     </div>
@@ -814,22 +763,20 @@ const AquaPulsePage = () => {
                     <div className="flex items-center gap-3">
                       <Smartphone className="h-5 w-5 text-cyan-300" />
                       <div>
-                        <p className="font-medium text-cyan-50">Selected package</p>
+                        <p className="font-medium text-cyan-50">{t("selectedPackage")}</p>
                         <p className="text-sm text-slate-300">{activePlan.name}</p>
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="message" className="text-white">
-                      Notes
-                    </Label>
+                    <Label htmlFor="message" className="text-white">{t("notes")}</Label>
                     <Textarea
                       id="message"
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Anything the customer wants to tell you about the property, expected installation, or timeline."
+                      placeholder={t("anythingTheCustomerWantsTo")}
                       className="min-h-36 border-slate-700 bg-slate-950 text-white"
                     />
                   </div>
@@ -840,15 +787,12 @@ const AquaPulsePage = () => {
                     className="w-full bg-cyan-400 text-slate-950 hover:bg-cyan-300"
                     disabled={contactMutation.isPending}
                   >
-                    {contactMutation.isPending ? "Sending order request..." : "Send AquaPulse Order Request"}
+                    {contactMutation.isPending ? t("sendingOrderRequest") : t("sendHopstecAquaOrderRequest")}
                     <ArrowRight className="h-4 w-4" />
                   </Button>
 
-                  <p className="text-center text-sm text-slate-500">
-                    Need a custom rollout? Use the Property Partner package or reach out through the{" "}
-                    <Link href="/contact">
-                      <a className="text-cyan-300 hover:text-cyan-200">contact page</a>
-                    </Link>
+                  <p className="text-center text-sm text-slate-500">{t("needACustomRolloutUse")}{" "}
+                    <PublicLink href="/contact" className="text-cyan-300 hover:text-cyan-200">{t("contactPage")}</PublicLink>
                     .
                   </p>
                 </form>
@@ -861,4 +805,4 @@ const AquaPulsePage = () => {
   );
 };
 
-export default AquaPulsePage;
+export default HopstecAquaPage;

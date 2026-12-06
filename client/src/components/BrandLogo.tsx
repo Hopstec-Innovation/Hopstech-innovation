@@ -27,6 +27,8 @@ export function BrandLogo({
     <img
       src={BRAND_LOGO_SRC}
       alt={BRAND_LOGO_ALT}
+      width={1920}
+      height={1920}
       className={cn(
         sizeClasses[size],
         "rounded-full object-cover",

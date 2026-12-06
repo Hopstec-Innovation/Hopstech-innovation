@@ -1,7 +1,7 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ComponentType } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Redirect, Route, Switch } from "wouter";
+import { Redirect, Route, Switch, useLocation } from "wouter";
 import AnalyticsScript from "./components/AnalyticsScript";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -10,13 +10,10 @@ import { useAuth } from "./hooks/useAuth";
 import { FullScreenLoader } from "./components/ui/loading-spinner";
 import { getClientPortalLoginPath } from "./const";
 import { dashboardPathForRole } from "@shared/roles";
+import { matchPublicRoute, type PublicPageId } from "./content/public-routes";
+import { lazyPublicPages } from "./public-pages";
+import { PublicLocaleProvider } from "./content/i18n";
 
-const HomePage = lazy(() => import("./pages/HomePage"));
-const ContactPage = lazy(() => import("./pages/ContactPage"));
-const CareersPage = lazy(() => import("./pages/CareersPage"));
-const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
-const TermsPage = lazy(() => import("./pages/TermsPage"));
-const AquaPulsePage = lazy(() => import("./pages/AquaPulsePage"));
 const ClientPortalPage = lazy(() => import("./pages/ClientPortalPage"));
 const AuthVerifyPage = lazy(() => import("./pages/AuthVerifyPage"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
@@ -56,17 +53,24 @@ function DashboardRedirect() {
   );
 }
 
-function Router() {
+type InitialPage = { id: PublicPageId; Component: ComponentType };
+
+function Router({ initialPage }: { initialPage?: InitialPage }) {
+  const [path] = useLocation();
+  const route = matchPublicRoute(path);
+  if (route) {
+    const Page = initialPage?.id === route.id ? initialPage.Component : lazyPublicPages[route.id];
+    return (
+      <PublicLocaleProvider route={route}>
+        <Page />
+      </PublicLocaleProvider>
+    );
+  }
+
   return (
     <Switch>
-      <Route path={"/"}>{() => <HomePage />}</Route>
-      <Route path={"/aquapulse"}>{() => <AquaPulsePage />}</Route>
       <Route path={"/portfolio"}>{() => <Redirect to="/" />}</Route>
       <Route path={"/portfolio/:slug"}>{() => <Redirect to="/" />}</Route>
-      <Route path={"/contact"}>{() => <ContactPage />}</Route>
-      <Route path={"/careers"}>{() => <CareersPage />}</Route>
-      <Route path={"/privacy"}>{() => <PrivacyPage />}</Route>
-      <Route path={"/terms"}>{() => <TermsPage />}</Route>
       <Route path={"/dashboard"}>{() => <DashboardRedirect />}</Route>
       <Route path={"/client-portal/projects/:id"}>{() => <ClientProjectDetailPage />}</Route>
       <Route path={"/client-portal/projects"}>{() => <ProjectsPage />}</Route>
@@ -89,7 +93,7 @@ function Router() {
   );
 }
 
-function App() {
+function App({ initialPage }: { initialPage?: InitialPage }) {
   return (
     <ErrorBoundary>
       <ThemeProvider
@@ -101,7 +105,7 @@ function App() {
           <AnalyticsScript />
           <Toaster />
           <Suspense fallback={<RouteLoader />}>
-            <Router />
+            <Router initialPage={initialPage} />
           </Suspense>
         </TooltipProvider>
       </ThemeProvider>

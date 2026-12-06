@@ -5,4 +5,17 @@ Disallow: /internal
 Disallow: /auth/
 Disallow: /dashboard
 
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+Allow: /
+Disallow: /client-portal
+Disallow: /internal
+Disallow: /auth/
+Disallow: /dashboard
+
 Sitemap: https://hopstecinnovation.com/sitemap.xml

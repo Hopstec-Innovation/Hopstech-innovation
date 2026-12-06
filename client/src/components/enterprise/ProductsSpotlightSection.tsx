@@ -1,10 +1,13 @@
+import { PublicLink, useLocalizedCopy, usePublicLocale } from "@/content/i18n";
 import { ExternalLink } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { enterpriseProducts } from "@/content/enterprise";
+import { enterpriseProducts as enterpriseProductsSource } from "@/content/enterprise";
 
 const ProductsSpotlightSection = () => {
+  const enterpriseProducts = useLocalizedCopy(enterpriseProductsSource);
+  const { t } = usePublicLocale();
   return (
     <section id="products" className="py-24 md:py-32">
       <div className="container mx-auto px-4">
@@ -32,15 +35,13 @@ const ProductsSpotlightSection = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="mb-4 text-sm text-gray-400">{product.tagline}</p>
-                  <a
+                  <PublicLink
                     href={product.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-sm text-[var(--hopstec-teal)] transition-colors hover:text-[var(--hopstec-teal)]/80"
-                  >
-                    View product
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
+                  >{t("viewProduct")}<ExternalLink className="h-4 w-4" />
+                  </PublicLink>
                 </CardContent>
               </Card>
             </FadeIn>

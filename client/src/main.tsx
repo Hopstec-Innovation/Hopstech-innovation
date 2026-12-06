@@ -2,10 +2,13 @@ import { trpc } from "@/lib/trpc";
 import { UNAUTHED_ERR_MSG } from '@shared/const';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink, TRPCClientError } from "@trpc/client";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import superjson from "superjson";
+import { Router } from "wouter";
 import App from "./App";
 import { getClientPortalLoginPath, getLoginUrl } from "./const";
+import { matchPublicRoute } from "./content/public-routes";
+import { loadPublicPage } from "./public-pages";
 import "./index.css";
 
 const queryClient = new QueryClient();
@@ -75,10 +78,24 @@ const trpcClient = trpc.createClient({
   ],
 });
 
-createRoot(document.getElementById("root")!).render(
-  <trpc.Provider client={trpcClient} queryClient={queryClient}>
-    <QueryClientProvider client={queryClient}>
-      <App />
-    </QueryClientProvider>
-  </trpc.Provider>
-);
+async function mount() {
+  const root = document.getElementById("root")!;
+  const route = matchPublicRoute(window.location.pathname);
+  const prerendered = route && root.dataset.prerenderedPath === route.path;
+  const initialPage = prerendered
+    ? { id: route.id, Component: (await loadPublicPage[route.id]()).default }
+    : undefined;
+  const app = (
+    <trpc.Provider client={trpcClient} queryClient={queryClient}>
+      <QueryClientProvider client={queryClient}>
+        <Router>
+          <App initialPage={initialPage} />
+        </Router>
+      </QueryClientProvider>
+    </trpc.Provider>
+  );
+  if (prerendered) hydrateRoot(root, app);
+  else createRoot(root).render(app);
+}
+
+void mount();

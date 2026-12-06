@@ -1,3 +1,5 @@
+import { PRODUCT_URLS, productCopy } from "./public-seo";
+import { en } from "@/content/messages.en";
 import type { LucideIcon } from "lucide-react";
 import {
   COMPANY_ADDRESS,
@@ -10,84 +12,86 @@ import {
 import { Brain, Cpu, Globe, HeartPulse, Server, Workflow } from "lucide-react";
 
 export const enterpriseHero = {
-  headlineLine1: "Good software changes how a business operates.",
-  headlineLine2: "Great software changes what a business can become.",
+  headlineLine1: en.goodSoftwareChangesHowA,
+  headlineLine2: en.greatSoftwareChangesWhatA,
   subheadline:
-    "We design and build custom web applications, mobile products, and automation systems for companies that take their technology seriously.",
-  locationTag: "Paris-based. Precision-built.",
-  ctaSeeWork: "See our work",
-  ctaGetInTouch: "Get in touch",
+    en.weDesignAndBuildCustom,
+  locationTag: en.parisBasedPrecisionBuilt,
+  ctaSeeWork: en.seeOurWork,
+  ctaGetInTouch: en.getInTouch,
   techChips: [
-    "React 19",
-    "Django",
-    "Temporal",
-    "ESP32",
-    "PostgreSQL",
-    "Next.js",
+    en.react19,
+    en.django,
+    en.temporal,
+    en.esp32,
+    en.postgresql,
+    en.nextJs,
   ],
 };
 
 export const enterpriseTrustedBy = {
-  title: "Built for teams that need software to work in production",
+  title: en.builtForTeamsThatNeed,
   clients: [
-    { label: "Semiconductor Manufacturing", sector: "Industrial" },
-    { label: "PRESTIGE by Ekhaya", sector: "Operations" },
-    { label: "HealthTech", sector: "Regulated" },
-    { label: "IoT & Facilities", sector: "Connected Hardware" },
+    { label: en.semiconductorManufacturing, sector: en.industrial },
+    { label: en.prestigeByEkhaya, sector: en.operations },
+    { label: en.healthtech, sector: en.regulated },
+    { label: en.iotFacilities, sector: en.connectedHardware },
   ],
 };
 
 export const enterpriseProducts = {
-  title: "Products we build and operate",
+  title: en.productsWeBuildAndOperate,
   intro:
-    "Alongside client work, we ship and maintain our own platforms — proof that we practice what we deliver.",
+    en.alongsideClientWorkWeShip,
   items: [
     {
       id: "20hecto",
-      name: "20Hecto",
-      tagline: "Precision metabolic nutrition",
-      status: "Live on iOS and Google Play",
-      url: "https://app.20hecto.com",
+      name: en.text20hecto,
+      tagline: en.nutritionAndMetabolicWellnessApp,
+      status: en.liveOnIosAndGoogle,
+      url: PRODUCT_URLS.twentyHecto,
     },
     {
       id: "guardian",
-      name: "Hopstec Guardian",
-      tagline: "AI threat investigation workspace",
-      status: "Live",
-      url: "https://hopstechguardian.com",
+      name: en.hopstecGuardian,
+      tagline: productCopy.en.guardian,
+      status: en.live297,
+      url: PRODUCT_URLS.guardian,
     },
     {
-      id: "aquapulse",
-      name: "AquaPulse AP-100",
-      tagline: "Smart water management IoT",
-      status: "Patent filed · CE docs",
-      url: "https://hopstecinnovation.com/aquapulse",
+      id: "hopstec-aqua",
+      name: en.hopstecAquaHa100,
+      tagline: productCopy.en.aqua,
+      status: en.patentFiledCeDocs,
+      url: "/hopstec-aqua",
     },
   ],
 };
 
 export const enterpriseCraft = {
-  kicker: "Savoir-faire",
-  title: "The craft behind the work",
+  kicker: en.savoirFaire,
+  title: en.theCraftBehindTheWork,
   intro:
-    "Interactive models of how we choose technology and how we deliver — the same discipline that shapes every engagement above.",
+    en.interactiveModelsOfHowWe,
 };
 
 export const enterpriseTechStack = {
-  kicker: "Stack",
-  title: "Technologies we ship with",
+  kicker: en.stack,
+  title: en.technologiesWeShipWith,
   intro:
-    "Production-grade stacks across web, mobile, infrastructure, and connected devices — chosen for reliability, not trends.",
+    en.productionGradeStacksAcrossWeb,
 };
 
 export const enterpriseAbout = {
-  title: "Who we are",
+  title: en.whoWeAre,
   paragraphs: [
-    "Hopstec Innovation was built on a straightforward belief: the right software, built properly, changes what an organisation can do. Not incrementally. Fundamentally.",
-    "We are a Paris-based software consultancy specialising in custom web and mobile development, DevOps infrastructure, and operational automation. We work with businesses that need a technical partner who understands both the engineering and the business problem behind it, and who stays accountable from the first line of code to the final deployment.",
-    "Alongside our consultancy work, we build our own products. Our current flagship is 20Hecto, a precision metabolic nutrition platform for people managing endocrine and metabolic conditions including diabetes, PCOS, and thyroid disorders. 20Hecto goes beyond calorie counting, tracking what actually matters for metabolic health: glycaemic load, blood glucose patterns, lab value trends, fasting windows, and medication adherence. It is connected to a Practitioner Portal verified through the French RPPS registry, so patients and their care teams work from the same data. It is live on iOS and Google Play.",
-    "Building 20Hecto taught us something important: the best software is not the most technically impressive. It is the most honest, built around a real problem, with real people at the centre of every decision.",
-    `That is the standard we bring to every client project. ${COMPANY_NAME}. ${COMPANY_ADDRESS}.`,
+    en.hopstecInnovationWasBuiltOn,
+    en.weAreAParisBased,
+    en.alongsideOurConsultancyWorkWe,
+    productCopy.en.disclaimer,
+    en.text20hectoGoesBeyondCalorieCounting,
+    en.building20hectoTaughtUsSomething,
+    en.aboutClientStandard,
   ],
 };
 
@@ -98,39 +102,39 @@ export type EnterpriseService = {
 };
 
 export const enterpriseServices = {
-  title: "What we build",
+  title: en.whatWeBuild,
   intro:
-    "We work across the full stack, from product design and development to deployment, automation, and ongoing infrastructure. Every engagement starts with the problem, not the technology.",
+    en.weWorkAcrossTheFull,
   items: [
     {
       icon: Globe,
-      title: "Custom Web and Mobile Applications",
-      body: "We design and build web applications and mobile products from the ground up. Whether you need a client-facing platform, an internal management tool, or a consumer app, we build it around your specific workflows and your users, not around a template. Our stack covers React, Next.js, Django, Flask, Node.js, and Tailwind CSS, deployed on infrastructure that scales with your growth.",
+      title: en.customWebAndMobileApplications,
+      body: en.weDesignAndBuildWeb,
     },
     {
       icon: Server,
-      title: "DevOps and Infrastructure",
-      body: "Shipping software is only half the work. We build the pipelines, containerisation strategies, and deployment workflows that keep your product stable, testable, and continuously deliverable. We work with Docker, Docker Swarm, GitLab CI/CD, and cloud environments, and we design systems that your team can own and operate long after we hand them over.",
+      title: en.devopsAndInfrastructure,
+      body: en.shippingSoftwareIsOnlyHalf,
     },
     {
       icon: Workflow,
-      title: "Automation and Internal Tooling",
-      body: "Manual processes that run on spreadsheets and emails are a liability. We build internal automation systems, including logistics pipelines, scheduling tools, operational dashboards, and workflow integrations, that reduce the time your team spends on repetitive tasks and increase the reliability of the output. Our automation work draws directly from production systems we have built and maintained in demanding industrial environments.",
+      title: en.automationAndInternalTooling,
+      body: en.manualProcessesThatRunOn,
     },
     {
       icon: HeartPulse,
-      title: "HealthTech and Regulated Environments",
-      body: "We have direct experience building software for health contexts that require patient data protection, practitioner verification, and clinical-grade data flows. We understand the RPPS registry, GDPR compliance in health, and the design decisions that make health software trustworthy to both patients and clinicians. If your product operates in a regulated environment, we know what that requires.",
+      title: en.healthtechAndRegulatedEnvironments,
+      body: en.weHaveDirectExperienceBuilding,
     },
     {
       icon: Cpu,
-      title: "IoT and Connected Devices",
-      body: "We design and build connected hardware and software systems, from embedded firmware on microcontrollers to cloud backends, MQTT brokers, and real-time dashboards. Our IoT work covers device communication, remote monitoring, data ingestion pipelines, and the full integration between physical hardware and the software that manages it.",
+      title: en.iotAndConnectedDevices,
+      body: en.weDesignAndBuildConnected,
     },
     {
       icon: Brain,
-      title: "AI Integration",
-      body: "We integrate AI capabilities into products and workflows where they add measurable value. This includes language model integration, AI-powered food and health analysis, pattern recognition systems, and personalised recommendation engines. We do not add AI for its own sake. We add it where it removes friction, improves accuracy, or delivers something the product could not do without it.",
+      title: en.aiIntegration,
+      body: en.weIntegrateAiCapabilitiesInto,
     },
   ] satisfies EnterpriseService[],
 };
@@ -156,151 +160,151 @@ export type EnterpriseCaseStudy = {
 };
 
 export const enterpriseCaseStudies = {
-  title: "Built to make a difference.",
+  title: en.builtToMakeADifference,
   intro:
-    "Real products. Real operational challenges. A selection of the platforms and connected systems we have taken from first idea to production.",
+    en.realProductsRealOperationalChallenges,
   items: [
     {
       id: "20hecto",
-      title: "20Hecto: Precision Metabolic Nutrition",
-      tags: ["HealthTech", "Web and Mobile", "AI Integration"],
+      title: en.text20hectoNutritionAndMetabolicWellness,
+      tags: [en.healthtech, en.webAndMobile, en.aiIntegration],
       summary:
-        "A full-stack precision nutrition platform for people managing diabetes, PCOS, thyroid disorders, and insulin resistance, with clinical integration via the French RPPS registry.",
+        en.aNutritionAndMetabolicWellness,
       techStack: "React 19, Node.js, Neon PostgreSQL",
       deployment: "app.20hecto.com",
-      url: "https://app.20hecto.com",
+      url: PRODUCT_URLS.twentyHecto,
       image: "/showcase/real/20hecto-metabolic-score.jpeg",
-      imageAlt: "20Hecto metabolic health score on mobile",
+      imageAlt: en.text20hectoMetabolicHealthScoreOn,
       details: [
         {
-          heading: "The Problem",
-          body: "People managing diabetes, PCOS, thyroid disorders, and insulin resistance had no nutrition tool built around the complexity of their conditions. Every existing option was designed for weight loss through calorie counting, the wrong metric for metabolic health.",
+          heading: en.theProblem,
+          body: en.peopleManagingDiabetesPcosThyroid,
         },
         {
-          heading: "The Solution",
-          body: "A full-stack precision nutrition platform built on React 19, Node.js, and Neon PostgreSQL. 20Hecto tracks blood glucose across reading types and correlates it with meal logs, monitors lab values including HbA1c, LDL, HDL, and triglycerides across appointments, scans food barcodes and returns glycaemic load with AI advice personalised to the user's medications, runs an AI Meal Coach that analyses seven days of meals and generates a corrective three-day plan, and includes a Fasting Tracker with phase guidance and a Medication Log.",
+          heading: en.theSolution,
+          body: en.aFullStackNutritionAnd,
         },
         {
-          heading: "Clinical Integration",
-          body: "The Practitioner Portal allows dietitians and endocrinologists verified through the French RPPS registry to access a patient's full clinical summary, with consent managed entirely by the patient via a one-time six-digit code.",
+          heading: en.practitionerSharing,
+          body: en.thePractitionerPortalAllowsDietitians,
         },
         {
-          heading: "Status",
-          body: "Live on both iOS and Google Play.",
+          heading: en.status,
+          body: en.liveOnBothIosAnd,
         },
       ],
     },
     {
       id: "talaria",
-      title: "Talaria: Logistics and Shipment Dashboard",
-      tags: ["Internal Tooling", "Web Application", "Automation"],
+      title: en.talariaLogisticsAndShipmentDashboard,
+      tags: [en.internalTooling, en.webApplication, en.automation],
       summary:
-        "A Flask-based internal logistics dashboard that centralised shipment tracking and gave operations teams real-time visibility into every active shipment.",
+        en.aFlaskBasedInternalLogistics,
       techStack: "Python, Flask, PostgreSQL",
-      deployment: "Internal deployment",
+      deployment: en.internalDeployment,
       image: "/showcase/Talaria1.png",
-      imageAlt: "Talaria logistics and shipment dashboard",
+      imageAlt: en.talariaLogisticsAndShipmentDashboard347,
       details: [
         {
-          heading: "The Problem",
-          body: "A photonic integrated circuits manufacturer was processing shipments manually, with tracking spread across disconnected systems. The process was slow, error-prone, and impossible to audit in real time.",
+          heading: en.theProblem,
+          body: en.aPhotonicIntegratedCircuitsManufacturer,
         },
         {
-          heading: "The Solution",
-          body: "Talaria is a Flask-based internal logistics dashboard built to centralise shipment tracking, automate status updates, and give operations teams a single source of truth for every active shipment. The application reduced shipment processing time significantly, replaced manual data entry with automated pipeline stages, and gave management real-time visibility into logistics operations for the first time.",
+          heading: en.theSolution,
+          body: en.talariaIsAFlaskBased,
         },
         {
-          heading: "Status",
-          body: "Deployed in a production environment. Actively used by the operations team daily.",
+          heading: en.status,
+          body: en.deployedInAProductionEnvironment,
         },
       ],
     },
     {
-      id: "aquapulse",
-      title: "AquaPulse AP-100: Smart Water Management",
-      tags: ["IoT", "Embedded Hardware", "Cloud Backend"],
+      id: "hopstec-aqua",
+      title: en.hopstecAquaHa100Smart354,
+      tags: [en.iot, en.embeddedHardware, en.cloudBackend],
       summary:
-        "An ESP32-based IoT device for real-time water flow monitoring, with MQTT cloud integration and a live facility dashboard.",
+        en.anEsp32BasedIotDevice,
       techStack: "ESP32, Django, HiveMQ MQTT, Railway",
       deployment: "hopstecinnovation.com",
-      url: "https://hopstecinnovation.com/aquapulse",
+      url: "/hopstec-aqua",
       image: "/showcase/AquaDashboard.png",
-      imageAlt: "AquaPulse smart water management dashboard",
+      imageAlt: en.hopstecAquaSmartWaterManagement,
       details: [
         {
-          heading: "The Problem",
-          body: "Water consumption monitoring in facilities relied on manual readings and offered no real-time visibility into usage patterns, leaks, or anomalies.",
+          heading: en.theProblem,
+          body: en.waterConsumptionMonitoringInFacilities,
         },
         {
-          heading: "The Solution",
-          body: "AquaPulse AP-100 is an ESP32-based IoT device designed and built under Hopstec Innovation to monitor water flow in real time. The device communicates over MQTT via HiveMQ, feeding data to a Django backend hosted on Railway. A real-time dashboard gives facility managers live consumption data, historical trends, and anomaly alerts.",
+          heading: en.theSolution,
+          body: en.hopstecAquaHa100Is,
         },
         {
-          heading: "Additional Work",
-          body: "The product includes full CE homologation documentation, INPI patent filing, and product packaging, developed end to end by Hopstec Innovation.",
+          heading: en.additionalWork,
+          body: en.theProductIncludesFullCe,
         },
       ],
     },
     {
       id: "prestige",
-      title: "Prestige + Hopsvoir: Car Wash Experience & Operations",
-      tags: ["Web Application", "Business Operations", "Full Stack"],
+      title: en.prestigeHopsvoirCarWashExperience,
+      tags: [en.webApplication, en.businessOperations, en.fullStack],
       summary:
-        "A connected customer booking experience and operations platform managing the full lifecycle of a car wash business in Cape Town.",
+        en.aConnectedCustomerBookingExperience,
       techStack: "Next.js, Prisma, PostgreSQL",
       deployment: "prestigebyekhaya.com",
       url: "https://prestigebyekhaya.com/",
       relatedLinks: [
-        { label: "Visit Hopsvoir", url: "https://hopsvoir.com/#carwash" },
+        { label: en.visitHopsvoir, url: "https://hopsvoir.com/#carwash" },
       ],
       image: "/showcase/real/prestige-customer-booking.jpeg",
-      imageAlt: "Prestige customer car wash booking experience",
+      imageAlt: en.prestigeCustomerCarWashBooking372,
       details: [
         {
-          heading: "The Problem",
-          body: "A car wash business in Cape Town was managing bookings, staff scheduling, and customer records manually. There was no digital system connecting operations, no visibility into revenue trends, and no way to manage the customer relationship at scale.",
+          heading: en.theProblem,
+          body: en.aCarWashBusinessIn,
         },
         {
-          heading: "The Solution",
-          body: "Prestige gives customers a polished mobile booking experience, while Hopsvoir gives the operations team a live queue, vehicle intake, booking management, inventory controls, and revenue analytics. Built with Next.js, Prisma, and PostgreSQL, the two experiences connect the customer journey to the work happening on site.",
+          heading: en.theSolution,
+          body: en.prestigeGivesCustomersAPolished,
         },
         {
-          heading: "Status",
-          body: "Built specifically for the South African market context and deployed for active use by the Ekhaya team in Cape Town.",
+          heading: en.status,
+          body: en.builtSpecificallyForTheSouth,
         },
       ],
     },
     {
       id: "guardian",
-      title: "Hopstec Guardian: Cybersecurity & AI Threat Investigation",
-      tags: ["Cybersecurity", "AI Integration", "Workflow Orchestration"],
+      title: en.hopstecGuardianCybersecurityAiThreat,
+      tags: [en.cybersecurity380, en.aiIntegration, en.workflowOrchestration],
       summary:
-        "A Django-based threat investigation workspace combining three AI-assisted fraud detection agents with Temporal workflow orchestration.",
+        en.aDjangoBasedThreatInvestigation,
       techStack:
         "Python, Django 4.2, Temporal Python SDK, Anthropic Claude API, SQLite, Tailwind",
       deployment: "hopstechguardian.com",
-      url: "https://hopstechguardian.com",
+      url: PRODUCT_URLS.guardian,
       isGuardian: true,
       details: [
         {
-          heading: "The Problem",
-          body: "Fraud detection and threat investigation tools typically produce a verdict and stop. Analysts are left to manage case history, cross-case patterns, and follow-up actions across disconnected systems with no shared memory and no durable workflow state.",
+          heading: en.theProblem,
+          body: en.fraudDetectionAndThreatInvestigation,
         },
         {
-          heading: "The Solution",
-          body: "Guardian is a Django-based threat investigation workspace that combines three AI-assisted fraud detection agents with Temporal workflow orchestration. It treats every submission as a live investigation rather than a one-shot classification. Analysts can enable one, two, or all three agents depending on the evidence available: the Spam Agent evaluates sender, subject, and email content for phishing signals; the AML Agent reviews transaction context for anti-money-laundering indicators; and the Identity Agent checks for account takeover and identity theft signals from profile and session data.",
+          heading: en.theSolution,
+          body: en.guardianIsADjangoBased,
         },
         {
-          heading: "Architecture",
-          body: "Investigations run outside the normal HTTP request cycle via Temporal, which sequences agent execution, handles transient failures with automatic retries, and persists workflow state across app restarts. Each agent stores its own source record and analysis result. The master pipeline then computes an aggregate risk level: Critical, High, Medium, or Low. Every run is traceable via a Workflow ID.",
+          heading: en.architecture,
+          body: en.investigationsRunOutsideTheNormal,
         },
         {
-          heading: "Operational Features",
-          body: "Beyond the AI pipeline, Guardian functions as a full operational workspace. Analysts can manage case ownership, priority, and resolution status, upload evidence files, write investigation notes, and review event timelines. Cross-case signal memory links recurring emails, domains, IP addresses, bank accounts, and devices across separate investigations and surfaces them in a Recurring Signals view. Watchlists trigger automatically when monitored entities reappear. Suggested response playbooks guide analysts through critical incident escalation, identity lockdown, AML compliance review, and spam containment. Outbound webhook delivery pushes investigation results to Slack, PagerDuty, or any HTTP endpoint. Scheduled rechecks create fresh investigation snapshots on a defined interval for proactive monitoring.",
+          heading: en.operationalFeatures,
+          body: en.beyondTheAiPipelineGuardian,
         },
         {
-          heading: "Status",
-          body: "Live at hopstechguardian.com. Built and maintained by Hopstec Innovation.",
+          heading: en.status,
+          body: en.liveAtHopstechguardianComBuilt,
         },
       ],
     },
@@ -308,10 +312,10 @@ export const enterpriseCaseStudies = {
 };
 
 export const enterpriseMetrics = [
-  { value: 5, suffix: "+", label: "Products shipped" },
-  { value: 4, label: "Industry verticals" },
-  { value: "Paris", label: "Headquarters", static: true },
-  { value: "Full-stack", label: "Design to deployment", static: true },
+  { value: 5, suffix: "+", label: en.productsShipped },
+  { value: 4, label: en.industryVerticals },
+  { value: en.paris, label: en.headquarters, static: true },
+  { value: en.fullStack398, label: en.designToDeployment, static: true },
 ] as const;
 
 export type SocialProofQuote = {
@@ -342,20 +346,20 @@ export type SocialProofItem = SocialProofQuote | SocialProofOutcome;
  * Only include quotes you can stand behind; otherwise use outcome cards tied to shipped work.
  */
 export const enterpriseSocialProof = {
-  kicker: "Proof",
-  titleLead: "Results that",
-  titleEm: "hold up",
-  titleTrail: "in production.",
+  kicker: en.proof,
+  titleLead: en.resultsThat,
+  titleEm: en.holdUp,
+  titleTrail: en.inProduction,
   intro:
-    "Quotes from teams we have shipped with, and measurable outcomes from products still running today.",
+    en.quotesFromTeamsWeHave,
   items: [
     {
       kind: "quote",
       id: "prestige-papy",
       quote:
-        "Herve delivered a car wash management platform that transformed our business operations. Bookings, memberships, and revenue tracking finally live in one system — and it has been instrumental in scaling PRESTIGE.",
-      name: "Papy Kapole",
-      role: "CEO",
+        en.herveDeliveredACarWash,
+      name: en.papyKapole,
+      role: en.ceo,
       company: "PRESTIGE by Ekhaya",
       project: "Prestige + Hopsvoir",
       projectHref: "https://prestigebyekhaya.com/",
@@ -364,173 +368,173 @@ export const enterpriseSocialProof = {
       kind: "outcome",
       id: "talaria-ops",
       project: "Talaria",
-      result: "Shipment processing moved from scattered tools to one live operations dashboard.",
+      result: en.shipmentProcessingMovedFromScattered,
       detail:
-        "Built for a photonic integrated circuits manufacturer. Inventory, shipments, and location monitoring now share a single source of truth used by the operations team daily.",
-      status: "In production",
+        en.builtForAPhotonicIntegrated,
+      status: en.inProduction410,
     },
     {
       kind: "outcome",
       id: "20hecto-live",
       project: "20Hecto",
-      projectHref: "https://app.20hecto.com",
-      result: "Live metabolic nutrition platform with practitioner access via RPPS verification.",
+      projectHref: PRODUCT_URLS.twentyHecto,
+      result: en.liveNutritionAndMetabolicWellness,
       detail:
-        "Shipped as a full-stack product: patient app, clinical summary flows, and AI-assisted meal guidance — available on Google Play and the App Store.",
-      status: "Live · iOS & Android",
+        en.shippedAsAFullStack,
+      status: en.liveIosAndroid,
     },
     {
       kind: "outcome",
       id: "guardian-live",
       project: "Hopstec Guardian",
-      projectHref: "https://hopstechguardian.com",
-      result: "AI threat investigations with durable workflow state, not one-shot verdicts.",
+      projectHref: PRODUCT_URLS.guardian,
+      result: en.aiThreatInvestigationsWithDurable,
       detail:
-        "Three agents, Temporal orchestration, case memory, and analyst workspace — live at hopstechguardian.com.",
-      status: "Live",
+        en.threeAgentsTemporalOrchestrationCase,
+      status: en.live297,
     },
   ] satisfies SocialProofItem[],
 };
 
 export const enterpriseFounder = {
-  name: "Herve Kajingu",
-  role: "Founder & Lead Engineer",
-  bio: "Paris-based. Full-stack from architecture to deployment — accountable for every system Hopstec Innovation ships.",
+  name: en.herveKajingu,
+  role: en.founderLeadEngineer,
+  bio: en.parisBasedFullStackFrom,
   linkedinUrl: "https://linkedin.com/in/herve-kajingu",
 };
 
 export const enterpriseCta = {
-  title: "Ready to build something that lasts?",
+  title: en.readyToBuildSomethingThat,
   intro:
-    "Tell us about your product, platform, or automation challenge. We respond within one business day.",
-  cta: "Start a conversation",
+    en.tellUsAboutYourProduct421,
+  cta: en.startAConversation,
   href: "/contact",
 };
 
 export const enterpriseContact = {
-  kicker: "Contact",
-  title: "Start a conversation",
+  kicker: en.contact,
+  title: en.startAConversation,
   intro:
-    "Have a product, platform, or automation challenge? Share the scope — we typically respond within one business day.",
-  infoTitle: "Direct lines",
-  infoIntro: "Prefer email or a call? Reach the team here.",
-  emailLabel: "Email",
-  phoneLabel: "Phone",
-  hqLabel: "Headquarters",
-  responseTitle: "Response time",
+    en.haveAProductPlatformOr,
+  infoTitle: en.directLines,
+  infoIntro: en.preferEmailOrACall,
+  emailLabel: en.email128,
+  phoneLabel: en.phone,
+  hqLabel: en.headquarters,
+  responseTitle: en.responseTime,
   responseBody:
-    "Business inquiries are answered within one business day on working days.",
-  formTitle: "Tell us about the work",
+    en.businessInquiriesAreAnsweredWithin,
+  formTitle: en.tellUsAboutTheWork,
   formIntro:
-    "Scope, timeline, and goals are enough to start. We will follow up with next steps.",
-  successTitle: "Message received",
+    en.scopeTimelineAndGoalsAre,
+  successTitle: en.messageReceived,
   successBody:
-    "Thank you for reaching out. Our team will get back to you shortly.",
-  successCta: "Send another message",
-  submitLabel: "Send message",
-  submittingLabel: "Sending…",
+    en.thankYouForReachingOut,
+  successCta: en.sendAnotherMessage,
+  submitLabel: en.sendMessage,
+  submittingLabel: en.sending,
   phonePlaceholder: "+33 6 00 00 00 00",
 };
 
 export const enterpriseCareers = {
-  kicker: "Careers",
-  title: "Build software that ships in the real world",
+  kicker: en.careers,
+  title: en.buildSoftwareThatShipsIn440,
   intro:
-    "Hopstec Innovation is a Paris-based team building custom platforms, connected products, and regulated HealthTech systems. We hire people who care about craft, accountability, and outcomes — not slide decks.",
-  pathsTitle: "Where you can grow",
+    en.hopstecInnovationIsAParis,
+  pathsTitle: en.whereYouCanGrow,
   pathsIntro:
-    "We develop engineers across the stacks and domains we deliver for clients every day.",
+    en.weDevelopEngineersAcrossThe,
   paths: [
     {
-      title: "Full-Stack Engineering",
+      title: en.fullStackEngineering,
       description:
-        "Design and ship web and mobile products with React, Node.js, Django, and PostgreSQL — from architecture through production.",
+        en.designAndShipWebAnd,
     },
     {
-      title: "DevOps & Infrastructure",
+      title: en.devopsInfrastructure,
       description:
-        "Build CI/CD pipelines, container platforms, and cloud deployments that teams can own long after handover.",
+        en.buildCiCdPipelinesContainer,
     },
     {
-      title: "HealthTech & Regulated Systems",
+      title: en.healthtechRegulatedSystems,
       description:
-        "Work on clinical-grade data flows, patient privacy, and practitioner integrations in regulated environments.",
+        en.workOnClinicalGradeData,
     },
     {
-      title: "IoT & Embedded",
+      title: en.iotEmbedded,
       description:
-        "Connect hardware, firmware, MQTT backends, and real-time dashboards for facilities and industrial use cases.",
+        en.connectHardwareFirmwareMqttBackends,
     },
   ],
-  openRolesTitle: "Open roles",
+  openRolesTitle: en.openRoles,
   openRolesIntro:
-    "We do not always have a live listing, but we are always interested in hearing from strong engineers and builders.",
+    en.weDoNotAlwaysHave,
   openRolesNote:
-    "No open positions listed right now — send us your profile and we will keep you in mind.",
-  cta: "Send your profile",
+    en.noOpenPositionsListedRight,
+  cta: en.sendYourProfile,
   ctaHref: "/contact",
   ctaHint:
-    "Include your GitHub, LinkedIn, or recent work samples and the path that interests you most.",
+    en.includeYourGithubLinkedinOr,
 };
 
-export const enterpriseSectionNav = [
-  { id: "about", label: "About" },
-  { id: "products", label: "Products" },
-  { id: "services", label: "Services" },
-  { id: "case-studies", label: "Work" },
-  { id: "craft", label: "Craft" },
-  { id: "how-we-ship", label: "Process" },
-  { id: "contact", label: "Contact", href: "/contact" },
-] as const;
+export const enterpriseSectionNav: readonly { id: string; label: string; href?: string }[] = [
+  { id: "about", label: en.about },
+  { id: "products", label: en.products },
+  { id: "services", label: en.services },
+  { id: "case-studies", label: en.work },
+  { id: "craft", label: en.craft },
+  { id: "how-we-ship", label: en.process },
+  { id: "contact", label: en.contact, href: "/contact" },
+];
 
 export const enterpriseHowWeShip = {
-  kicker: "Delivery",
-  title: "How we ship",
+  kicker: en.delivery,
+  title: en.howWeShip,
   intro:
-    "Every engagement follows a disciplined delivery model, from discovery and architecture through automated testing, staging, and production deployment. Your team inherits systems they can own.",
+    en.everyEngagementFollowsADisciplined,
   stages: [
     {
-      name: "Discover",
-      desc: "Define the problem, scope, and success criteria",
+      name: en.discover,
+      desc: en.defineTheProblemScopeAnd,
     },
     {
-      name: "Architect",
-      desc: "Design systems around your workflows and constraints",
+      name: en.architect,
+      desc: en.designSystemsAroundYourWorkflows,
     },
-    { name: "Build", desc: "Iterative development with continuous feedback" },
-    { name: "Test", desc: "Automated quality gates at every stage" },
-    { name: "Deploy", desc: "Staging validation before production release" },
-    { name: "Operate", desc: "Monitoring, handover, and long-term support" },
+    { name: en.build, desc: en.iterativeDevelopmentWithContinuousFeedback },
+    { name: en.test, desc: en.automatedQualityGatesAtEvery },
+    { name: en.deploy, desc: en.stagingValidationBeforeProductionRelease },
+    { name: en.operate, desc: en.monitoringHandoverAndLongTerm },
   ],
 };
 
 export const enterpriseClientVisibility = {
-  badge: "For Clients",
-  title: "Work with full visibility",
+  badge: en.forClients,
+  title: en.workWithFullVisibility,
   intro:
-    "Every client gets a dedicated portal to track progress, review deliverables, manage payments, and communicate directly, with no chasing updates by email.",
+    en.everyClientGetsADedicated,
   features: [
     {
-      title: "Secure Access",
+      title: en.secureAccess,
       description:
-        "Passwordless magic-link authentication, with no credentials to manage",
+        en.passwordlessMagicLinkAuthenticationWith,
     },
     {
-      title: "Project Dashboard",
+      title: en.projectDashboard,
       description:
-        "Live progress, milestones, phases, and deliverable tracking",
+        en.liveProgressMilestonesPhasesAnd,
     },
     {
-      title: "Direct Communication",
-      description: "Messaging, support tickets, and activity logs in one place",
+      title: en.directCommunication,
+      description: en.messagingSupportTicketsAndActivity,
     },
     {
-      title: "Payment Transparency",
+      title: en.paymentTransparency,
       description:
-        "Invoice tracking, installment schedules, and milestone-linked payments",
+        en.invoiceTrackingInstallmentSchedulesAnd,
     },
   ],
-  cta: "Access your portal",
+  cta: en.accessYourPortal,
 };
 
 export const enterpriseFooter = {
@@ -541,46 +545,46 @@ export const enterpriseFooter = {
   email: COMPANY_EMAIL,
   phone: COMPANY_PHONE,
   phoneHref: COMPANY_PHONE_HREF,
-  trustLine: "GDPR-aware · HealthTech experience · Paris, FR",
+  trustLine: en.gdprAwareHealthtechExperienceParis,
   tagline:
-    "Paris-based software consultancy. Custom products, infrastructure, and automation — built to ship and stay owned.",
+    en.parisBasedSoftwareConsultancyCustom,
   companyLinks: [
-    { label: "About", href: "/#about" },
-    { label: "Services", href: "/#services" },
-    { label: "Savoir-faire", href: "/#craft" },
-    { label: "Careers", href: "/careers" },
+    { label: en.about, href: "/#about" },
+    { label: en.services, href: "/#services" },
+    { label: en.savoirFaire, href: "/#craft" },
+    { label: en.careers, href: "/careers" },
   ],
   workLinks: [
-    { label: "Case studies", href: "/#case-studies" },
-    { label: "20Hecto", href: "https://app.20hecto.com", external: true },
-    { label: "Hopstec Guardian", href: "https://hopstechguardian.com", external: true },
-    { label: "AquaPulse", href: "/aquapulse" },
+    { label: en.caseStudies, href: "/#case-studies" },
+    { label: en.text20hecto, href: PRODUCT_URLS.twentyHecto, external: true },
+    { label: en.hopstecGuardian, href: PRODUCT_URLS.guardian, external: true },
+    { label: en.hopstecAqua498, href: "/hopstec-aqua" },
   ],
   clientLinks: [
-    { label: "Client portal", href: "/client-portal" },
-    { label: "Contact", href: "/contact" },
+    { label: en.clientPortal499, href: "/client-portal" },
+    { label: en.contact, href: "/contact" },
   ],
   legalLinks: [
-    { label: "Privacy", href: "/privacy" },
-    { label: "Terms", href: "/terms" },
+    { label: en.privacy, href: "/privacy" },
+    { label: en.terms, href: "/terms" },
   ],
   socialLinks: [
     {
-      label: "LinkedIn",
+      label: en.linkedin,
       href: "https://linkedin.com/in/herve-kajingu",
       network: "linkedin" as const,
     },
   ],
   frenchTech: {
-    label: "Member of La French Tech Grand Paris",
+    label: en.memberOfLaFrenchTech,
     href: "https://www.frenchtech-grandparis.com",
   },
   /** @deprecated use companyLinks — kept for Navigation compatibility */
   navLinks: [
-    { label: "About", href: "/#about" },
-    { label: "Services", href: "/#services" },
-    { label: "Case Studies", href: "/#case-studies" },
-    { label: "Careers", href: "/careers" },
-    { label: "Contact", href: "/contact" },
+    { label: en.about, href: "/#about" },
+    { label: en.services, href: "/#services" },
+    { label: en.caseStudies507, href: "/#case-studies" },
+    { label: en.careers, href: "/careers" },
+    { label: en.contact, href: "/contact" },
   ],
 };

@@ -1,7 +1,9 @@
+import { useLocalizedCopy } from "@/content/i18n";
 import { FadeIn } from "@/components/animations/FadeIn";
-import { enterpriseTrustedBy } from "@/content/enterprise";
+import { enterpriseTrustedBy as enterpriseTrustedBySource } from "@/content/enterprise";
 
 const LogoStrip = () => {
+  const enterpriseTrustedBy = useLocalizedCopy(enterpriseTrustedBySource);
   return (
     <section className="border-b border-white/5 bg-slate-950 py-10">
       <div className="container mx-auto px-4">

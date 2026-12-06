@@ -1,16 +1,19 @@
-import { Link } from "wouter";
+import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
+import { PublicLink } from "@/content/i18n";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { FadeIn } from "@/components/animations/FadeIn";
-import { enterpriseHero } from "@/content/enterprise";
+import { enterpriseHero as enterpriseHeroSource } from "@/content/enterprise";
 import { COMPANY_NAME } from "@shared/const";
 import { handleSectionLink } from "@/lib/scrollToSection";
 
 const HeroSection = () => {
+  const enterpriseHero = useLocalizedCopy(enterpriseHeroSource);
+  const { t, href } = usePublicLocale();
   const handleSeeWork = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    handleSectionLink("/#case-studies");
+    handleSectionLink(href("/#case-studies"));
   };
 
   return (
@@ -36,7 +39,7 @@ const HeroSection = () => {
           </div>
 
           <h1 className="mb-6 text-4xl font-bold leading-tight text-white md:text-6xl lg:text-7xl">
-            <span className="block">{enterpriseHero.headlineLine1}</span>
+            <span className="block">{enterpriseHero.headlineLine1}</span>{" "}
             <span className="mt-3 block bg-clip-text text-transparent bg-gradient-to-r from-[var(--hopstec-teal)] via-cyan-300 to-blue-400">
               {enterpriseHero.headlineLine2}
             </span>
@@ -47,24 +50,20 @@ const HeroSection = () => {
           </p>
 
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <a href="/#case-studies" onClick={handleSeeWork}>
-              <Button
+            <Button asChild
                 size="lg"
-                className="bg-[var(--hopstec-teal)] text-slate-950 hover:bg-[var(--hopstec-teal)]/90"
-              >
+              className="self-center bg-[var(--hopstec-teal)] text-slate-950 hover:bg-[var(--hopstec-teal)]/90"
+              ><PublicLink href="/#case-studies" onClick={handleSeeWork}>
                 {enterpriseHero.ctaSeeWork}
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </a>
-            <Link href="/contact">
-              <Button
+              </PublicLink></Button>
+            <Button asChild
                 size="lg"
                 variant="outline"
-                className="border-[var(--hopstec-teal)] text-[var(--hopstec-teal)] hover:bg-[var(--hopstec-teal)]/10"
-              >
+                className="self-center border-[var(--hopstec-teal)] text-[var(--hopstec-teal)] hover:bg-[var(--hopstec-teal)]/10"
+              ><PublicLink href="/contact">
                 {enterpriseHero.ctaGetInTouch}
-              </Button>
-            </Link>
+              </PublicLink></Button>
           </div>
 
           <div className="mt-10 flex flex-wrap justify-center gap-2">
@@ -82,9 +81,7 @@ const HeroSection = () => {
       </div>
 
       <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2">
-        <span className="text-xs uppercase tracking-[0.2em] text-gray-500">
-          Scroll to explore
-        </span>
+        <span className="text-xs uppercase tracking-[0.2em] text-gray-500">{t("scrollToExplore")}</span>
         <div className="animate-bounce">
           <div className="flex h-10 w-6 justify-center rounded-full border-2 border-[var(--hopstec-teal)]/40">
             <div className="mt-2 h-3 w-1 rounded-full bg-[var(--hopstec-teal)]/60" />

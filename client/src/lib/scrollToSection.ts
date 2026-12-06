@@ -14,11 +14,11 @@ export function handleSectionLink(
   href: string,
   onNavigate?: () => void
 ): boolean {
-  const match = href.match(/^\/#(.+)$/);
+  const match = href.match(/^(\/|\/fr)#(.+)$/);
   if (!match) return false;
 
-  const sectionId = match[1];
-  const isHomePage = window.location.pathname === "/";
+  const [, home, sectionId] = match;
+  const isHomePage = window.location.pathname === home;
 
   if (isHomePage) {
     scrollToSection(sectionId);

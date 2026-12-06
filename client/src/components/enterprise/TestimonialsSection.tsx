@@ -1,19 +1,18 @@
+import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
+import type { SocialProofItem } from "@/content/enterprise";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
-import {
-  enterpriseMetrics,
-  enterpriseSocialProof,
-  type SocialProofItem,
-} from "@/content/enterprise";
+import { enterpriseMetrics as enterpriseMetricsSource, enterpriseSocialProof as enterpriseSocialProofSource } from "@/content/enterprise";
 import "./proof.css";
 
 function ProofCard({ item }: { item: SocialProofItem }) {
+  const { t } = usePublicLocale();
   if (item.kind === "quote") {
     return (
       <article className="proof-card proof-card-featured">
         <div>
           <div className="proof-card-eyebrow">
-            <strong>Client voice</strong>
+            <strong>{t("clientVoice")}</strong>
             <span>{item.project}</span>
           </div>
           <blockquote className="proof-quote">{item.quote}</blockquote>
@@ -29,9 +28,7 @@ function ProofCard({ item }: { item: SocialProofItem }) {
               target="_blank"
               rel="noopener noreferrer"
               className="proof-attribution-project"
-            >
-              View project
-              <ArrowUpRight className="h-3.5 w-3.5" />
+            >{t("viewProject")}<ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           ) : null}
         </div>
@@ -42,7 +39,7 @@ function ProofCard({ item }: { item: SocialProofItem }) {
   return (
     <article className="proof-card">
       <div className="proof-card-eyebrow">
-        <strong>Outcome</strong>
+        <strong>{t("outcome")}</strong>
         <span>{item.project}</span>
       </div>
       <p className="proof-outcome-result">{item.result}</p>
@@ -55,9 +52,7 @@ function ProofCard({ item }: { item: SocialProofItem }) {
             target="_blank"
             rel="noopener noreferrer"
             className="proof-attribution-project"
-          >
-            Visit
-            <ArrowUpRight className="h-3.5 w-3.5" />
+          >{t("visit")}<ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         ) : null}
       </div>
@@ -66,6 +61,9 @@ function ProofCard({ item }: { item: SocialProofItem }) {
 }
 
 const TestimonialsSection = () => {
+  const enterpriseMetrics = useLocalizedCopy(enterpriseMetricsSource);
+  const enterpriseSocialProof = useLocalizedCopy(enterpriseSocialProofSource);
+  const { t } = usePublicLocale();
   const quoteItems = enterpriseSocialProof.items.filter((item) => item.kind === "quote");
   const outcomeItems = enterpriseSocialProof.items.filter((item) => item.kind === "outcome");
 
@@ -77,7 +75,7 @@ const TestimonialsSection = () => {
             <i aria-hidden="true" />
             {enterpriseSocialProof.kicker}
           </span>
-          <span>01 / Trust</span>
+          <span>{t("text01Trust")}</span>
         </div>
 
         <div className="proof-heading-row">
@@ -98,7 +96,7 @@ const TestimonialsSection = () => {
         </div>
       </div>
 
-      <div className="proof-metrics" aria-label="Company metrics">
+      <div className="proof-metrics" aria-label={t("companyMetrics")}>
         <div className="proof-metrics-inner">
           {enterpriseMetrics.map((metric) => (
             <div key={metric.label} className="proof-metric">

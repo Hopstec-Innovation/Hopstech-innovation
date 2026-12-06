@@ -1,3 +1,4 @@
+import { useLocalizedCopy } from "@/content/i18n";
 import { FadeIn } from "@/components/animations/FadeIn";
 import {
   Card,
@@ -5,9 +6,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { enterpriseServices } from "@/content/enterprise";
+import { enterpriseServices as enterpriseServicesSource } from "@/content/enterprise";
 
 const ServicesSection = () => {
+  const enterpriseServices = useLocalizedCopy(enterpriseServicesSource);
   return (
     <section id="services" className="border-y border-white/5 bg-slate-950 py-24 md:py-32">
       <div className="container mx-auto px-4">

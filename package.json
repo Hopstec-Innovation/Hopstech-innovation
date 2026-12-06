@@ -5,7 +5,9 @@
   "license": "MIT",
   "scripts": {
     "dev": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true node --loader ts-node/esm --experimental-specifier-resolution=node server/_core/index.ts",
-    "build": "vite build && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist && esbuild server/_core/vercel.ts --platform=node --packages=external --bundle --format=esm --outfile=api/index.js",
+    "build": "pnpm run build:public && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist && esbuild server/_core/vercel.ts --platform=node --packages=external --bundle --format=esm --outfile=api/index.js",
+    "build:public": "vite build && node --import tsx scripts/prerender-public.ts",
+    "verify:seo": "python3 scripts/verify-public-seo.py",
     "start": "cross-env NODE_ENV=production node dist/index.js",
     "check": "tsc --noEmit",
     "format": "prettier --write .",

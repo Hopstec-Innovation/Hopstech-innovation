@@ -1,3 +1,4 @@
+import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
 import PageLayout from "@/components/PageLayout";
 import { FadeIn } from "@/components/animations/FadeIn";
 import type { LegalDocument } from "@/content/legal";
@@ -7,7 +8,9 @@ type LegalDocumentPageProps = {
   document: LegalDocument;
 };
 
-const LegalDocumentPage = ({ document }: LegalDocumentPageProps) => {
+const LegalDocumentPage = ({ document: source }: LegalDocumentPageProps) => {
+  const { t } = usePublicLocale();
+  const document = useLocalizedCopy(source);
   return (
     <PageLayout>
       <div className="page-surface">
@@ -19,8 +22,7 @@ const LegalDocumentPage = ({ document }: LegalDocumentPageProps) => {
                 {document.kicker}
               </p>
               <h1 className="page-surface-title">{document.title}</h1>
-              <p className="page-surface-legal-updated">
-                Last updated: {document.updated}
+              <p className="page-surface-legal-updated">{t("lastUpdated")}{document.updated}
               </p>
               <p className="page-surface-lede">{document.intro}</p>
             </FadeIn>

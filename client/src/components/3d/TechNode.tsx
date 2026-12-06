@@ -8,6 +8,7 @@ interface TechNodeProps {
   name: string;
   category: 'frontend' | 'backend' | 'database' | 'devops' | 'tools';
   proficiency: number; // 0-100
+  proficiencyLabel?: string;
 }
 
 const categoryColors = {
@@ -18,7 +19,7 @@ const categoryColors = {
   tools: '#8b5cf6',
 };
 
-export function TechNode({ position, name, category, proficiency }: TechNodeProps) {
+export function TechNode({ position, name, category, proficiency, proficiencyLabel }: TechNodeProps) {
   const meshRef = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
 
@@ -73,7 +74,7 @@ export function TechNode({ position, name, category, proficiency }: TechNodeProp
             anchorX="center"
             anchorY="middle"
           >
-            {proficiency}% proficiency
+            {proficiencyLabel ?? `${proficiency}% proficiency`}
           </Text>
         </>
       )}

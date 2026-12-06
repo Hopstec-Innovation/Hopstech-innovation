@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera, Stars } from '@react-three/drei';
 import { TechNode } from './TechNode';
+import { usePublicLocale } from '@/content/i18n';
 import * as THREE from 'three';
 
 interface Tech {
@@ -74,6 +75,7 @@ function TechConnections() {
 }
 
 export function TechConstellationScene() {
+  const { format } = usePublicLocale();
   return (
     <Canvas>
       <PerspectiveCamera makeDefault position={[0, 0, 8]} />
@@ -101,6 +103,7 @@ export function TechConstellationScene() {
           name={tech.name}
           category={tech.category}
           proficiency={tech.proficiency}
+          proficiencyLabel={format("proficiency", { value: tech.proficiency })}
         />
       ))}
     </Canvas>

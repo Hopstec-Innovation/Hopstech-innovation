@@ -1,12 +1,16 @@
-import { Link } from "wouter";
+import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
+import { PublicLink } from "@/content/i18n";
 import { ArrowRight, MapPin } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Button } from "@/components/ui/button";
-import { enterpriseCareers, enterpriseFooter } from "@/content/enterprise";
+import { enterpriseCareers as enterpriseCareersSource, enterpriseFooter as enterpriseFooterSource } from "@/content/enterprise";
 import "@/components/enterprise/page-surface.css";
 
 const CareersPage = () => {
+  const enterpriseCareers = useLocalizedCopy(enterpriseCareersSource);
+  const enterpriseFooter = useLocalizedCopy(enterpriseFooterSource);
+  const { t } = usePublicLocale();
   return (
     <PageLayout>
       <div className="page-surface">
@@ -17,8 +21,7 @@ const CareersPage = () => {
                 <i aria-hidden="true" />
                 {enterpriseCareers.kicker}
               </p>
-              <h1 className="page-surface-title">
-                Build software that ships in the <em>real world</em>
+              <h1 className="page-surface-title">{t("buildSoftwareThatShipsIn")}<em>{t("realWorld")}</em>
               </h1>
               <p className="page-surface-lede">{enterpriseCareers.intro}</p>
               <div className="page-surface-meta">
@@ -65,12 +68,10 @@ const CareersPage = () => {
               <div className="page-surface-band-box">
                 <p>{enterpriseCareers.openRolesNote}</p>
                 <p>{enterpriseCareers.ctaHint}</p>
-                <Link href={enterpriseCareers.ctaHref}>
-                  <Button className="bg-[var(--hopstec-teal)] text-slate-950 hover:bg-[var(--hopstec-teal)]/90">
+                <Button asChild className="bg-[var(--hopstec-teal)] text-slate-950 hover:bg-[var(--hopstec-teal)]/90"><PublicLink href={enterpriseCareers.ctaHref}>
                     {enterpriseCareers.cta}
                     <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
+                  </PublicLink></Button>
               </div>
             </FadeIn>
           </div>
