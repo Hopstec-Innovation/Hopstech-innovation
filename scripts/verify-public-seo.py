@@ -195,6 +195,9 @@ def main():
                 check(href in page.links, path, f"missing official product link {href}")
             check(not re.search(rb"\bEUR(?:89|129)\b|(?:89|129)\s*(?:&nbsp;|\xc2\xa0)?\xe2\x82\xac", content),
                   path, "obsolete fixed package price")
+        if path.endswith("/prestige-hopsvoir"):
+            for href in ("https://prestigebyekhaya.com/", "https://hopsvoir.com/"):
+                check(href in page.links, path, f"missing project link {href}")
 
     for en, fr, en_text, fr_text in PAIRS:
         if en not in pages or fr not in pages:

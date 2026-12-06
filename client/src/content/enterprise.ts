@@ -255,7 +255,7 @@ export const enterpriseCaseStudies = {
       deployment: "prestigebyekhaya.com",
       url: "https://prestigebyekhaya.com/",
       relatedLinks: [
-        { label: en.visitHopsvoir, url: "https://hopsvoir.com/#carwash" },
+        { label: en.visitHopsvoir, url: "https://hopsvoir.com/" },
       ],
       image: "/showcase/real/prestige-customer-booking.jpeg",
       imageAlt: en.prestigeCustomerCarWashBooking372,

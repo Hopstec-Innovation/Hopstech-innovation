@@ -8,7 +8,7 @@ import { isClientCaseStudy, publicRoutes } from "@/content/public-routes";
 import "@/components/enterprise/page-surface.css";
 
 export default function CaseStudyPage() {
-  const { id, t, locale } = usePublicLocale();
+  const { id, t, format, locale } = usePublicLocale();
   const source = isClientCaseStudy(id) ? getClientCaseStudy(id) : undefined;
   const study = useLocalizedCopy(source);
   const quote = useLocalizedCopy(prestigeClientQuote);
@@ -17,6 +17,13 @@ export default function CaseStudyPage() {
   const { project } = study;
   const isPrestige = id === "prestige";
   const otherStudy = isPrestige ? "talaria" : "prestige";
+  const projectLinks = [...(project.relatedLinks ?? [])];
+  if (project.url) {
+    projectLinks.unshift({
+      label: format("visitName", { name: isPrestige ? "Prestige" : study.name }),
+      url: project.url,
+    });
+  }
 
   return (
     <PageLayout>
@@ -140,11 +147,11 @@ export default function CaseStudyPage() {
           <PublicLink href={publicRoutes[otherStudy].en} className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white">
             {t("caseStudyReadNext")}<ArrowRight size={16} aria-hidden="true" />
           </PublicLink>
-          {project.url && (
-            <a href={project.url} className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white">
-              {t("viewProject")}<ArrowUpRight size={16} aria-hidden="true" />
+          {projectLinks.map(link => (
+            <a key={link.url} href={link.url} className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white">
+              {link.label}<ArrowUpRight size={16} aria-hidden="true" />
             </a>
-          )}
+          ))}
         </div>
       </article>
     </PageLayout>
