@@ -59,6 +59,14 @@
       "destination": "/fr/:page.html"
     },
     {
+      "source": "/case-studies/:page(talaria|prestige-hopsvoir)",
+      "destination": "/case-studies/:page.html"
+    },
+    {
+      "source": "/fr/etudes-de-cas/:page(talaria|prestige-hopsvoir)",
+      "destination": "/fr/etudes-de-cas/:page.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/spa.html"
     }

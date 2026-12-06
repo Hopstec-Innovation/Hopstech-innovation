@@ -9,9 +9,16 @@ export const publicRoutes = {
   aqua: { en: "/hopstec-aqua", fr: "/fr/hopstec-aqua" },
   privacy: { en: "/privacy", fr: "/fr/confidentialite" },
   terms: { en: "/terms", fr: "/fr/conditions" },
+  talaria: { en: "/case-studies/talaria", fr: "/fr/etudes-de-cas/talaria" },
+  prestige: { en: "/case-studies/prestige-hopsvoir", fr: "/fr/etudes-de-cas/prestige-hopsvoir" },
 } as const;
 
 export type PublicPageId = keyof typeof publicRoutes;
+export type ClientCaseStudyId = "talaria" | "prestige";
+
+export function isClientCaseStudy(id: string): id is ClientCaseStudyId {
+  return id === "talaria" || id === "prestige";
+}
 export type PublicRoute = { id: PublicPageId; locale: Locale; path: string };
 
 export const locales = ["en", "fr"] as const;

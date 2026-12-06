@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import PageLayout from '../components/PageLayout';
 import HeroSection from '../components/enterprise/HeroSection';
+import ClientProofSection from '../components/enterprise/ClientProofSection';
 import LogoStrip from '../components/enterprise/LogoStrip';
 import AboutSection from '../components/enterprise/AboutSection';
 import CircuitDivider from '../components/enterprise/CircuitDivider';
@@ -30,6 +31,7 @@ const HomePage = () => {
     <PageLayout>
       <SectionNav />
       <HeroSection />
+      <ClientProofSection />
       <LogoStrip />
       <AboutSection />
       <CircuitDivider />
