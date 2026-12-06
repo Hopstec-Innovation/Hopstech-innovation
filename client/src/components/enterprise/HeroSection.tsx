@@ -1,5 +1,4 @@
-import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
-import { PublicLink } from "@/content/i18n";
+import { PublicLink, useLocalizedCopy, usePublicLocale } from "@/content/i18n";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -50,20 +49,26 @@ const HeroSection = () => {
           </p>
 
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <Button asChild
-                size="lg"
+            <Button
+              asChild
+              size="lg"
               className="self-center bg-[var(--hopstec-teal)] text-slate-950 hover:bg-[var(--hopstec-teal)]/90"
-              ><PublicLink href="/#case-studies" onClick={handleSeeWork}>
-                {enterpriseHero.ctaSeeWork}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </PublicLink></Button>
-            <Button asChild
-                size="lg"
-                variant="outline"
-                className="self-center border-[var(--hopstec-teal)] text-[var(--hopstec-teal)] hover:bg-[var(--hopstec-teal)]/10"
-              ><PublicLink href="/contact">
+            >
+              <PublicLink href="/contact">
                 {enterpriseHero.ctaGetInTouch}
-              </PublicLink></Button>
+                <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
+              </PublicLink>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="self-center border-[var(--hopstec-teal)] text-[var(--hopstec-teal)] hover:bg-[var(--hopstec-teal)]/10"
+            >
+              <PublicLink href="/#case-studies" onClick={handleSeeWork}>
+                {enterpriseHero.ctaSeeWork}
+              </PublicLink>
+            </Button>
           </div>
 
           <div className="mt-10 flex flex-wrap justify-center gap-2">

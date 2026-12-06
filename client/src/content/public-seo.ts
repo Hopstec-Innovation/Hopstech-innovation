@@ -28,6 +28,14 @@ export const metadata: Record<Locale, Record<PublicPageId, PageMetadata>> = {
       title: "Terms of Service | Hopstec Innovation",
       description: "Read the terms for using the Hopstec Innovation website and client portal, including access, intellectual property and conditions for project services.",
     },
+    talaria: {
+      title: "Talaria Logistics Case Study | Hopstec Innovation",
+      description: "See how Hopstec Innovation built Talaria, a production logistics dashboard that brings shipment tracking, inventory and location monitoring into one workspace.",
+    },
+    prestige: {
+      title: "Prestige & Hopsvoir Case Study | Hopstec Innovation",
+      description: "See how Hopstec Innovation connected Prestige’s mobile booking experience with Hopsvoir, the operations platform for its Cape Town car wash team.",
+    },
   },
   fr: {
     home: {
@@ -53,6 +61,14 @@ export const metadata: Record<Locale, Record<PublicPageId, PageMetadata>> = {
     terms: {
       title: "Conditions d’utilisation | Hopstec Innovation",
       description: "Consultez les conditions d’utilisation du site et de l’espace client de Hopstec Innovation, ainsi que les règles applicables aux prestations et aux contenus.",
+    },
+    talaria: {
+      title: "Talaria, étude de cas logistique | Hopstec Innovation",
+      description: "Découvrez comment Hopstec Innovation a réuni le suivi des expéditions, des stocks et des emplacements dans Talaria, un tableau de bord en production.",
+    },
+    prestige: {
+      title: "Prestige et Hopsvoir, étude de cas | Hopstec Innovation",
+      description: "Découvrez comment Hopstec Innovation a relié la réservation sur mobile aux opérations quotidiennes du centre de lavage Prestige, au Cap, avec Hopsvoir.",
     },
   },
 };

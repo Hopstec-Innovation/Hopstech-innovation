@@ -1,5 +1,6 @@
 import { en } from "@/content/messages.en";
 import { AquaScreen, aquaScreens } from "./AquaScreen";
+import { isClientCaseStudy, publicRoutes } from "@/content/public-routes";
 import { PublicLink, useLocalizedCopy, usePublicLocale } from "@/content/i18n";
 import { lazy, Suspense, useState } from "react";
 import {
@@ -342,6 +343,14 @@ function ProjectCard({ study: source }: { study: EnterpriseCaseStudy }) {
             <span className="work-private-label">{t("internalPlatform")}</span>
           )}
         </div>
+        {isClientCaseStudy(study.id) && (
+          <PublicLink
+            href={publicRoutes[study.id].en}
+            className="mt-4 inline-flex w-fit items-center gap-2 text-sm text-slate-300 hover:text-white"
+          >
+            {t("caseStudyReadFull")}<ArrowUpRight size={14} aria-hidden="true" />
+          </PublicLink>
+        )}
       </div>
     </article>
   );

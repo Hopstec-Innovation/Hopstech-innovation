@@ -1,7 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { useLocalizedCopy, usePublicLocale } from "@/content/i18n";
+import { PublicLink, useLocalizedCopy, usePublicLocale } from "@/content/i18n";
 import { en } from "@/content/messages.en";
+import { isClientCaseStudy, publicRoutes } from "@/content/public-routes";
 import type { EnterpriseCaseStudy } from "@/content/enterprise";
 import { getShowcaseDimensions } from "@/lib/showcase-images";
 import { AquaScreen, aquaScreens } from "./AquaScreen";
@@ -149,6 +150,13 @@ export default function CaseStudyDialog({ study, number, discipline, disciplineN
                   </section>
                 ))}
               </div>
+              {isClientCaseStudy(study.id) && (
+                <div className="work-dialog-links">
+                  <PublicLink className="work-dialog-link" href={publicRoutes[study.id].en}>
+                    {t("caseStudyReadFull")}<ArrowUpRight size={18} aria-hidden="true" />
+                  </PublicLink>
+                </div>
+              )}
               {study.url && (
                 <div className="work-dialog-links">
                   <a
